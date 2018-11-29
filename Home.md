@@ -26,7 +26,7 @@
 ## Mobile Applications
 * [VSYS Cold Wallet](https://github.com/virtualeconomy/vsys-cold-android)
 * [[How to Use VSYS Cold Wallet (English)]]
-* [如何使用冷钱包 (中文)](https://github.coVSYSm/virtualeconomy/vsys/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%86%B7%E9%92%B1%E5%8C%85)
+* [如何使用冷钱包 (中文)](https://github.com/virtualeconomy/vsys/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%86%B7%E9%92%B1%E5%8C%85)
 
 ## Exchanges Related Documents
 * [[Instructions for Exchanges]]
