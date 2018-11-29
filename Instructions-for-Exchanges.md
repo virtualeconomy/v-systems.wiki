@@ -100,8 +100,8 @@ The compiled JAR file will be located at **target/vee-all-[version].jar**. Copy 
 
 ```shell
 $ mkdir ../vee-node
+$ cp target/vee-all-*.jar ../vee-node/
 $ cd ../vee-node
-$ cp target/vee-all-*.jar .
 ```
 
 
