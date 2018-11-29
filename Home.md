@@ -1,6 +1,6 @@
 # Introduction
-* [[VEE White Paper]]
-* [Supernode Proof of Stake (SPoS) White Paper](https://vee.tech/static/PDF/spos.pdf)
+* [VEE White Paper](https://vee.tech/pdf/vee.pdf)
+* [Supernode Proof of Stake (SPoS) White Paper](https://vee.tech/pdf/spos.pdf)
 * [[VEE System Official Resources]]
 
 # VEE System(VSYS) Applications
