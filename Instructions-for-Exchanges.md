@@ -1,5 +1,5 @@
 # Instructions for Exchanges
-The purpose of this document is to describe how to interface your exchange with the VEE System(VSYS) blockchain step-by-step.
+The purpose of this document is to describe how to interface your exchange with the V System(VSYS) blockchain step-by-step.
 
 # Preparation
 
@@ -96,12 +96,12 @@ Or otherwise, if you want to compile MainNet VSYS node,
 $ sbt packageAll
 ```
 
-The compiled JAR file will be located at **target/vee-all-[version].jar**. Copy to your own path as you want. For example,
+The compiled JAR file will be located at **target/vsys-all-[version].jar**. Copy to your own path as you want. For example,
 
 ```shell
-$ mkdir ../vee-node
-$ cp target/vee-all-*.jar ../vee-node/
-$ cd ../vee-node
+$ mkdir ../vsys-node
+$ cp target/vsys-all-*.jar ../vsys-node/
+$ cd ../vsys-node
 ```
 
 
@@ -109,7 +109,7 @@ $ cd ../vee-node
 
 If you do not want to compile souce code, you could download the lastest JAR from https://github.com/virtualeconomy/vsys/releases as well.
 
-Choose **vee-all-[version].jar** and save to your own path as you want.
+Choose **vsys-all-[version].jar** and save to your own path as you want.
 
 ### Step 2: Configuration
 
@@ -117,7 +117,7 @@ Set your configuration file.
 
 ```
 # VSYS node settings
-vee {
+vsys {
   # Path Settings
   directory = <block data folder path>
   # Application logging level. Could be DEBUG | INFO | WARN | ERROR. Default value is INFO.
@@ -167,7 +167,7 @@ vee {
 #### Some key points of configuration
 * The **directory** should be set to your own path.
 
-* It is better to choose more than 3 peers to fill the **known-peers** field. You could check known-peers via VEE explorer. Some known-peers for current reference:
+* It is better to choose more than 3 peers to fill the **known-peers** field. You could check known-peers via VSYS explorer. Some known-peers for current reference:
 
 	```
 	# For TestNet
@@ -184,13 +184,13 @@ vee {
 	curl -X POST -d '<your api key>' 'https://wallettestnet.vee.tech/api/utils/hash/secure'
 	```
 
-* Finnaly, we save the file, for example name it as "vee.conf".
+* Finnaly, we save the file, for example name it as "vsys.conf".
 
 ### Step 3: Run
 
 ```shell
-$ screen -S vee-node
-$ sudo java -jar vee*.jar vee.conf
+$ screen -S vsys-node
+$ sudo java -jar vsys*.jar vsys.conf
 ```
 
 Detach your screen by `Ctrl + A + D` .
@@ -198,7 +198,7 @@ Detach your screen by `Ctrl + A + D` .
 To inspect the screen
 
 ```shell
-$ screen -x vee-node
+$ screen -x vsys-node
 ```
 
 ## Full Node API Operation
@@ -334,11 +334,11 @@ Response:
 }
 ```
 
-The ```available``` balance is the actual balance which wallet currently could use (100000000 = 1 VEE).
+The ```available``` balance is the actual balance which wallet currently could use (100000000 = 1 VSYS).
 
 #### Step 4: Make payment transaction
 
-Use HTTP POST to call /vee/payment API.
+Use HTTP POST to call /vsys/payment API.
 
 ```shell
 $ curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'api_key: <full node api key>' -d '{ \ 
@@ -348,12 +348,12 @@ $ curl -X POST --header 'Content-Type: application/json' --header 'Accept: appli
    "sender": "ATtRykARbyJS1RwNsA6Rn1Um3S7FuVSovHK", \ 
    "attachment": "", \ 
    "recipient": "ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX" \ 
- }' 'http://<full node ip>:9922/vee/payment'
+ }' 'http://<full node ip>:9922/vsys/payment'
 ```
 
 In request,
-```amount``` is the payment amount. 100000000 = 1 VEE.
-```fee``` is the transaction fee. The mininum transaction fee is 10000000(0.1 VEE).
+```amount``` is the payment amount. 100000000 = 1 VSYS.
+```fee``` is the transaction fee. The mininum transaction fee is 10000000(0.1 VSYS).
 ```feeScale ``` currently is a fixed value. It should be 100.
 ```sender ``` is the sender wallet address.
 ```recipient ``` is the recipient wallet address.
