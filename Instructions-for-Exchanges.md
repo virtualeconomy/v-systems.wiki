@@ -181,7 +181,7 @@ vsys {
 * For security reason, it is better to set you own **api-key-hash**. You could check the hash by this command
 
 	```
-	curl -X POST -d '<your api key>' 'https://wallettestnet.vee.tech/api/utils/hash/secure'
+	curl -X POST -d '<input your api key>' 'https://wallettestnet.vee.tech/api/utils/hash/secure'
 	```
 
 * Finnaly, we save the file, for example name it as "vsys.conf".
@@ -208,7 +208,7 @@ Every full node provides RESTful API for interaction with chain. The RESTful API
 
 ### Use Python Client (Method 1)
 
-If you use python client, we strongly suggest you use [pyvee](https://github.com/excelsia/pyvee) project to do integration. The pyvee specification is [here](https://github.com/excelsia/pyvee/wiki).
+If you use python client, we strongly suggest you use [pyvsys](https://github.com/virtualeconomy/pyvsys) project to do integration. The pyvsys specification is [here](https://github.com/virtualeconomy/pyvsys/wiki).
 
 ### Use Swagger (Method 2)
 
@@ -270,7 +270,7 @@ Response:
 }
 ```
 
-Once you known the seed, you can recover the wallet by [wallet-generator](https://github.com/excelsia/wallet-generator)
+Once you known the seed, you can recover the wallet by [wallet-generator](https://github.com/virtualeconomy/vsys-wallet-generator)
 
 #### Step 3: Check address and balance
 
