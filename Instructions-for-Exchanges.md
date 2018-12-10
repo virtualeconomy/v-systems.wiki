@@ -121,10 +121,10 @@ vsys {
   # Path Settings
   directory = <block data folder path>
   # Application logging level. Could be DEBUG | INFO | WARN | ERROR. Default value is INFO.
-  logging-level = DEBUG
+  logging-level = INFO
   # P2P Network settings
   network {
-    known-peers = ["<peer ip>:9923"]
+    known-peers = ["<peer ip>:<peer port>"]
     black-list-residence-time = 30s
     peers-broadcast-interval = 5s
     connection-timeout = 30s
@@ -159,7 +159,7 @@ vsys {
     # Enable/disable node's REST API
     enable = yes
     # Hash of API key string
-    api-key-hash = "9yJftYf774owgzSUAXc9REkNnTAV8TXxuBTHEX4oJQpZ"
+    api-key-hash = "Fo8fR7J1gB3k2WoaE6gYKMwgWfoh9EtZtXAMBxYYCJWG"
   }
   checkpoints.public-key = "A9MX22tXpNdTTx5wBf3CunZz299c1nnca6kH3MzL312L"
 }
