@@ -201,364 +201,317 @@ To inspect the screen
 $ screen -x vee-node
 ```
 
-## Start VEE client
+## Full Node API Operation
 
-### Step 1: Prepare
+Every full node provides RESTful API for interaction with chain. The RESTful API service will use port 9922. For security reason, we suggest the exchange modify firewall rule and **not open 9922 in public network**, only for internal network using. You could use the following method to call APIs.
 
-Download vee python library source code from GitHub. And then install the required library.
 
-```shell
-$ git clone https://github.com/virtualeconomy/pyvsys.git
-$ pip3 install -r ./pyvsys/requirements.txt
-```
+### Use Python Client (Method 1)
 
-### Step 2: Run
+If you use python client, we strongly suggest you use [pyvee](https://github.com/excelsia/pyvee) project to do integration. The pyvee specification is [here](https://github.com/excelsia/pyvee/wiki).
 
-Create new screen and start up Python console
+### Use Swagger (Method 2)
 
-```shell
-$ screen -S vee-client
-$ python3
-Python 3.6.0
-[Clang 9.1.0 (clang-902.0.39.2)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> 
-```
+You could open ```http://<full node ip>:9922``` in browser to find all APIs you can use.
 
-First of all, import pyvee package and Account class
+### Use cURL (Method 3)
 
-```python
->>> import pyvsys as pv
->>> from pyvsys import Account
->>> from pyvsys import Wrapper
->>> import datetime
->>> import base58
-```
+#### Step 1: Prepare
 
-Previously, we start VEE at your own server. So we could create chain as this:
-
-```python
->>> chain = pv.testnet_chain(api_wrapper=Wrapper("http://<your node ip>:9922"))
-```
-
-If you do not startup node, for quick start testing: 
-
-```python
->>> chain = pv.default_chain()  # (MainNet)
-``` 
-
-or 
-
-```python
->>> chain = pv.testnet_chain()  # (TestNet)
-```
-
-#### Chain related statement
-
-* Look up current block height of the chain:
-
-```python
->>> chain.height()
-643306
-```
-
-* Look up the last block info of the chain:
-
-```python
->>> chain.lastblock()
-{u'SPOSConsensus': {u'mintTime': 1538055636000000000, u'mintBalance': 105251999961600}, u'fee': 0, u'resourcePricingData': {u'sequentialIO': 0, u'storage': 0, u'randomIO': 0, u'computation': 0, u'memory': 0}, u'reference': u'2THdUU3R7qCSs6Wq9VcD76EnZvVL7XjJsDNSLKteUDdFJmRLoJsGqNrkrDvopjhGeDvL84cqw1BTdKVY53scaaFZ', u'transactions': [{u'status': u'Success', u'type': 5, u'feeCharged': 0, u'amount': 900000000, u'timestamp': 1538055636000742434, u'currentBlockHeight': 643642, u'recipient': u'AUF4We2c4TAFr6KDsQy6WCwSYDx1VUih283', u'id': u'GfihGXgsf9Uu44uoGG2sp3yHktyGffxUcfijbA8CbBAB'}], u'timestamp': 1538055636000742434, u'generator': u'ATyLwDefhDnAaeaqtKhF3rWetkoYw1r4Gi6', u'signature': u'DAbYoJ4WJLZT25MC1ScFxwRv6Hv95TSKJ7XBsAzPzqvFaAij4Komx75zGTDakizZBQbmx9Nt2xHAAav6tdFFqZs', u'blocksize': 330, u'version': 1, u'TransactionMerkleRoot': u'4dBVqrH4hocfjNovDTWgLf2de42xVrxJjmNAXcqpWLeF', u'height': 643642, u'transaction count': 1}
-```
-
-* Look up a block info at n in the chain:
-
-```python
->>> n = 1
->>> chain.block(n)
-{u'SPOSConsensus': {u'mintTime': 1535356440000000000, u'mintBalance': 0}, u'fee': 0, u'resourcePricingData': {u'sequentialIO': 0, u'storage': 0, u'randomIO': 0, u'computation': 0, u'memory': 0}, u'reference': u'67rpwLCuS5DGA8KGZXKsVQ7dnPb9goRLoKfgGbLfQg9WoLUgNY77E2jT11fem3coV9nAkguBACzrU1iyZM4B8roQ', u'transactions': [{u'recipient': u'ATxpELPa3yhE5h4XELxtPrW9TfXPrmYE7ze', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 0, u'amount': 300000000000000000, u'feeCharged': 0, u'signature': u'4N1NnwqJ6MTF46VeQLnQDSvDqxnYetqd6t8WMfKp1ZTwG1RhboS9KV1tZ21xy6QujpbrArsYfYamizg2GU5UUoNz', u'type': 1, u'id': u'4JqUudiHYHkwCPvdZDTw59qBJpqmQgvVxMzS7Bfc1EJZ'}, {u'recipient': u'ATtRykARbyJS1RwNsA6Rn1Um3S7FuVSovHK', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 1, u'amount': 200000000000000000, u'feeCharged': 0, u'signature': u'5B5awtvy7U62vGAjPyM1nGCytG9mKN3Map7EZuetpBSFL9VsVCRW787ZwMTJuDnFj2mkWWgMvfq18xyCLYPseEpM', u'type': 1, u'id': u'A7mgwn98VyzcEC2hmrgt9sRPbFfyBvs44rjGPu7dHxbH'}, {u'recipient': u'ATtchuwHVQmNTsRA8ba19juGK9m1gNsUS1V', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 2, u'amount': 150000000000000000, u'feeCharged': 0, u'signature': u'3t3Dh49RmvrEnG3nQvNFQN4bLN1Jvkw1Ffa2u1AXQdU8jetngagdD2n3pWmUeXWXbVRYSNgQX8My3WEGteQTUVDy', u'type': 1, u'id': u'ZdpAvtegbnPSBTyRDD2xTvbQ5LxhAX6jrykuG7hxugB'}, {u'recipient': u'AU4AoB2WzeXiJvgDhCZmr6B7uDqAzGymG3L', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 3, u'amount': 50000000000000000, u'feeCharged': 0, u'signature': u'33EftL6giA2xYBkx9x4R2xdd3ikcDBb3aw3mDQAHt7Y3QkoEvozKKsnqGGTYiRVut8sexSE3EuDYxyviXA6hhkzT', u'type': 1, u'id': u'257QZpUxYRiKVRVQr8FgzTngbzF6MW7fMWqyxB7wFawq'}, {u'recipient': u'AUBHchRBY4mVNktgCgJdGNcYbwvmzPKgBgN', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 4, u'amount': 60000000000000000, u'feeCharged': 0, u'signature': u'2Thag4Lo4ixcyw9p2p4dMHRwoqs4LJ3Jwkjdf9qNT34FNk7sKRAGFbNUezgCc9XfVw6obTn1m4zRjx4kRLCYyWcz', u'type': 1, u'id': u'5G27tFPDFBXSmS6muMiXMDc3VuAyoA4TtSWtgJaWrfY7'}, {u'recipient': u'AU6qstXoazCHDK5dmuCqEnnTWgTqRugHwzm', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 5, u'amount': 60000000000000000, u'feeCharged': 0, u'signature': u'z7MzwmKLJQJLMu8Z2ivFCTBTwNKYyfomdxN65cdyCwy6YsL7UbBFciQXUo7u1W5Uikwwx8dePPzYfKokxBfaJn5', u'type': 1, u'id': u'GnLWJrk8cs9p8MzasEiAPmH77atNuCo2U58Yk46EBqvi'}, {u'recipient': u'AU9HYFXuPZPbFVw8vmp7mFmHb7qiaMmgEYE', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 6, u'amount': 60000000000000000, u'feeCharged': 0, u'signature': u'2PPHXX9UjwFxFBujqE2bMzqEYTbJy1ydS6b5BywAymrgUXhpsWQHa84uUpEdbh9PcFSjehbbSvw8b9Yt74S1W58W', u'type': 1, u'id': u'DXWZgR3KPXYuHccAXY6uLSrW3VWVT3uNVKkjqWmfFPeV'}, {u'recipient': u'AUBLPMpHVV74fHQD8D6KosA76nusw4FqRr1', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 7, u'amount': 60000000000000000, u'feeCharged': 0, u'signature': u'bBJ6eTAUgMP8TbmafSwLUT3vFvNY955ddpYuByk6v8CFn6VzeuMUz11veM9bGAuwki3gTevDYf9N8SVPy5AhA8N', u'type': 1, u'id': u'8JEe9ibrSajZXpQxhxNzxPZ81RRbXSBy4EpRpophFCvz'}, {u'recipient': u'AUBbpPbymsrM8QiXqS3NU7CrD1vy1EyonCa', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 8, u'amount': 40000000000000000, u'feeCharged': 0, u'signature': u'5fbpe2GsLHaGEATiEZL7EgsfxGTAsbTRg14UzGkRcQiTpHhzxdqx1CJ31nVr4ndBgkkkKG1xc9waVBtBKjagDF59', u'type': 1, u'id': u'3XECBDJVne2SwSnct48LE3fM8FEYVWgpLx3iSfqh9ABx'}, {u'recipient': u'AU7nJLcT1mThXGTT1KDkoAtfPzc82Sgay1V', u'status': u'Success', u'fee': 0, u'timestamp': 1535356447650226656, u'slotId': 9, u'amount': 20000000000000000, u'feeCharged': 0, u'signature': u'59k1YWqXgermPUocbS6JtJMmkSBsWSiyJtiGQd7Artkgddns6WdSmUPYezymSXPo9gpEpgbRGEKsFsxRC16pwoXz', u'type': 1, u'id': u'FMJd2cyYasRPm6jWqGi3CuMhwE5dF7LiNQCXbKAsAhPi'}], u'timestamp': 1535356447650226656, u'generator': u'ATrBur3QznqYo8kouKPgDYki7AtbHEsmVid', u'signature': u'5n4ewwZh9F4MMpSvtdxLCu5MUKnhEyUth2w3zEfpuiX3vwS1STNCdi51fmowJuLT1CfFg1DuodSvxwBZDANvGNej', u'blocksize': 870, u'version': 1, u'TransactionMerkleRoot': u'85w9jZL7o6evWqt3qpy4JGC3144ekGcSfxVnznMBwUAP', u'height': 1, u'transaction count': 10}
-```
-
-* Get a transaction info by transacion id in the chain:
-
-```python
->>> tx_id = "EBuXG2y5yLa8j9QUaXK535sU7xUjokVuCkmgwFKAjJw6"
->>> resp = chain.tx(tx_id)
->>> resp
-{u'status': u'Success', u'fee': 10000000, u'timestamp': 1536230749375858944, u'feeCharged': 10000000, u'feeScale': 100, u'height': 143985, u'amount': 100000000, u'attachment': u'', u'type': 2, u'proofs': [{u'publicKey': u'CbUPwcCJaMqYSjZGXy4LrkTfV2ncP27Chqyd2QKXfJxn', u'proofType': u'Curve25519', u'signature': u'64cyK8CdgaaNh199VghmrUieCF7XVQmiV5EmpwJaHRZ9mWbMBs87saPCrvrdWELBn9sqLpiJ5KicqBQMM77jYvpr'}], u'recipient': u'ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX', u'id': u'EBuXG2y5yLa8j9QUaXK535sU7xUjokVuCkmgwFKAjJw6'}
-```
-
-To show the transaction time from response,
+Install curl for post http request if you do not have curl.
 
 ```shell
->>> display_time = datetime.datetime.fromtimestamp(resp['timestamp'] // 1000000000)
->>> print("Time: {}".format(display_time))
-Time: 2018-09-06 18:45:49
+$ sudo apt-get install curl
 ```
 
-The sender address is hidden in public key in proofs. To show the sender from response,
+To test connection, you could use
 
 ```shell
->>> sender_public_key = base58.b58decode(resp['proofs'][0]['publicKey'])
->>> sender_address = ts_chain.public_key_to_address(sender_public_key)
->>> print("From: {}".format(sender_address))
-AU6GsBinGPqW8zUuvmjgwpBNLfyyTU3p83Q
+$ curl -X GET --header 'Accept: application/json' 'http://<full node ip>:9922/blocks/height'
 ```
 
-To show the recipient from response,
-
-```shell
->>> print("To: {}".format(resp['recipient']))
-ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX
-```
-
-To show the amount from response,
-
-```shell
->>> print("Amount: {}".format(resp['amount']))
-Amount: 100000000
-```
-
-To show the transaction fee from response,
-
-```shell
->>> print("Transaction fee: {}".format(resp['fee']))
-Transaction fee: 10000000
-```
-    
-* Validate an address of the chain:
-
-```python
->>> addr = "AUC63SmgmUNmie784Ld9CRjbecvPg2beShy"
->>> chain.validate_address(addr)
-True
->>> addr = "An invalid address"
->>> chain.validate_address(addr)
-False
-```
-
-#### Account related statement
-
-* Create new account
-
-```python
->>> my_account = Account(chain=chain)
-```
-
-* Get account information
-
-```python
->>> my_account.get_info()
-{u'available': 0, u'mintingAverage': 0, u'effective': 0, u'height': 643936, 'publicKey': '8PtidoeohqEyAyuqdBGudWfr7i1mUVrhNkQHNRfvaXvq', u'regular': 0, u'address': u'AU1vwC7C6CqV2q4oZYFNTbBJYNaakMBQyZV'}
-```
-
-The detail explain of reponse JSON is:
+If success, you will get more or less like the following response:
 
 ```
 {
-	'regular': 0, 		# regular balance
-	'available': 0,  	# available balance (regular - leased out)
-	'effective': 0,  	# effective balance (regular - leases out + leased in)
-	'mintingAverage': 0,  # for minter used
-	'height': 643936, 
-	'publicKey': '8PtidoeohqEyAyuqdBGudWfr7i1mUVrhNkQHNRfvaXvq', 
-	'address': 'AU1vwC7C6CqV2q4oZYFNTbBJYNaakMBQyZV'
+  "height": 2400326
 }
 ```
 
-For security cosideration, the private key will not be shown in geranal account info. To get account private key, please use:
+#### Step 2: Create wallet
 
-```python
->>> my_account.privateKey
-'28XHDwLzKaXRLspTBuxqurrah6apEfbJGh6Nnt914u2T'
-```
-
-* Restore account by private key
-
-```python
->>> pk = "28XHDwLzKaXRLspTBuxqurrah6apEfbJGh6Nnt914u2T"
->>> restore_account = Account(chain=chain, private_key=pk)
-```
-
-* Send payment transaction
-
-```python
->>> # For example, the address of recipient is "AU18gPQDnhG3PqmdzLjUyRTM3t8bbffGPo8"
->>> recipient_address = "AU18gPQDnhG3PqmdzLjUyRTM3t8bbffGPo8"
->>> recipient = Account(chain=chain, address=recipient_address)
->>> # send payment (100000000 = 1 VEE)
->>> resp = my_account.send_payment(recipient, amount=100000000)
->>> resp
-{u'fee': 10000000, u'timestamp': 1538059747188733952, u'feeScale': 100, u'amount': 100000000, u'attachment': u'', u'type': 2, u'proofs': [{u'publicKey': u'B2Khd89jtnpuzGdnyGRcnKycZMBCo6PsotFcWWi1wMDV', u'proofType': u'Curve25519', u'signature': u'4ZR6FW68YbwPUnxt18hx4df7Nrdx5th3YruHR672JGw3U4simXgXGSNvxodDV8q7H4cm4XwZCkGDF9ic1aPiExMh'}], u'recipient': u'AU18gPQDnhG3PqmdzLjUyRTM3t8bbffGPo8', u'id': u'ABgT8xs3EtR9spKopMdSmsdCE5pZRoZEqdnKX3nmD9fv'}
-```
-
-To show the transaction time from response,
+Use HTTP POST to call /addresses API.
 
 ```shell
->>> display_time = datetime.datetime.fromtimestamp(resp['timestamp'] // 1000000000)
->>> print("Time: {}".format(display_time))
-Time: 2018-09-27 22:49:07
+$ curl -X POST --header 'Accept: application/json' --header 'api_key: <full node api key>' 'http://<full node ip>:9922/addresses'
 ```
 
-The sender address is hidden in public key in proofs. To show the sender from response,
+If wallet is created, you will get address of the wallet in response:
+
+```
+{
+  "address": "AUBBmrf5cuBf9XrSaX98mxWmcNBwULqQhQK"
+}
+```
+
+The created wallets will be stored in ```<block data folder path>/wallet/wallet.dat```. Remember to backup the file in schedule.
+And you can recover a wallet from seed as well. To find the seed of wallet, use HTTP GET to call /addresses/seed/{address} with node API key. For example,
 
 ```shell
->>> sender_public_key = base58.b58decode(resp['proofs'][0]['publicKey'])
->>> sender_address = ts_chain.public_key_to_address(sender_public_key)
->>> print("From: {}".format(sender_address))
-ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX
+$ curl -X GET --header 'Accept: application/json' --header 'api_key:  <full node api key>' 'http://<full node ip>:9922/addresses/seed/AU9KCwJm6mG9YxSb3LdjVi6LDwRGey1knfy'
 ```
 
-To show the recipient from response,
+Response:
+
+```
+{
+  "address": "AU9KCwJm6mG9YxSb3LdjVi6LDwRGey1knfy",
+  "seed": "GY7T8WpppuficZJs9CnEuntLkk4vXw7qkZ1SMtZ3qAas"
+}
+```
+
+Once you known the seed, you can recover the wallet by [wallet-generator](https://github.com/excelsia/wallet-generator)
+
+#### Step 3: Check address and balance
+
+Use HTTP GET calling /addresses API to get all addresses:
 
 ```shell
->>> print("To: {}".format(resp['recipient']))
-AU18gPQDnhG3PqmdzLjUyRTM3t8bbffGPo8
+$ curl -X GET --header 'Accept: application/json' --header 'api_key: <full node api key>' 'http://<full node ip>:9922/addresses'
 ```
 
-To show the amount from response,
+Response:
+
+```
+[
+  "ATy98tPdobDBKA35n5CJed6u3AmxKLT3TTV",
+  "ATys7iafCN4xHz9bJyKm4JNfKpk9f1uBBXT",
+  "AU1TFgjs3g1NMkXW5CGTGj96t8qijs6ScrP",
+  "ATubqbssJKtPfyebkmct4jv9YSue8xrhMLa",
+  "AU9KCwJm6mG9YxSb3LdjVi6LDwRGey1knfy",
+  "ATwMEAGfNhbRCRSApro8HWG2L65HMMa42KP",
+  "AU4rMtj3zEJesVQ94Az8ajncNMgtK6uzeHB",
+  "ATtdkLaHDPZQx3LsUfrKisRcrMkvfg18LGa",
+  "ATxa6h87rBrNYKDCkagageiPzTMFgcGmefA",
+  "AU8R9ri7eG968zuJuLQVLMiUzRNXvQwNPwE"
+]
+```
+
+As more and more wallets created, it is better to query the wallet address with number limit. You can use HTTP GET /addresses/seq/{from}/{to} to get any range of addresses. For example:
 
 ```shell
->>> print("Amount: {}".format(resp['amount']))
-Amount: 100000000
+$ curl -X GET --header 'Accept: application/json' --header 'api_key: <full node api key>' 'http://<full node ip>:19922/addresses/seq/5/10'
 ```
 
-To show the transaction fee from response,
+Response:
+
+```
+[
+  "ATwMEAGfNhbRCRSApro8HWG2L65HMMa42KP",
+  "AU4rMtj3zEJesVQ94Az8ajncNMgtK6uzeHB",
+  "ATtdkLaHDPZQx3LsUfrKisRcrMkvfg18LGa",
+  "ATxa6h87rBrNYKDCkagageiPzTMFgcGmefA",
+  "AU8R9ri7eG968zuJuLQVLMiUzRNXvQwNPwE"
+]
+```
+
+To check balance of address, use HTTP GET to call /addresses/balance/details/{address}
 
 ```shell
->>> print("Transaction fee: {}".format(resp['fee']))
-Transaction fee: 10000000
+$ curl -X GET --header 'Accept: application/json' --header 'api_key: <full node api key>' 'http://<full node ip>:9922/addresses/balance/details/AU8R9ri7eG968zuJuLQVLMiUzRNXvQwNPwE'
 ```
 
-* Get transation history
+Response:
 
-```python
->>> # For example, we get last 10 transations and show payment transations only:
->>> limit = 10
->>> tx_filter = pv.setting.PAYMENT_TX_TYPE
->>> my_account.get_tx_history(limit, tx_filter)
-[{u'status': u'Success', u'fee': 10000000, u'timestamp': 1538059747188733952, u'feeCharged': 10000000, u'feeScale': 100, u'amount': 100000000, u'attachment': u'', u'type': 2, u'proofs': [{u'publicKey': u'B2Khd89jtnpuzGdnyGRcnKycZMBCo6PsotFcWWi1wMDV', u'proofType': u'Curve25519', u'signature': u'4ZR6FW68YbwPUnxt18hx4df7Nrdx5th3YruHR672JGw3U4simXgXGSNvxodDV8q7H4cm4XwZCkGDF9ic1aPiExMh'}], u'recipient': u'AU18gPQDnhG3PqmdzLjUyRTM3t8bbffGPo8', u'id': u'ABgT8xs3EtR9spKopMdSmsdCE5pZRoZEqdnKX3nmD9fv'}, {u'status': u'Success', u'fee': 10000000, u'timestamp': 1536663958559000000, u'feeCharged': 10000000, u'feeScale': 100, u'amount': 210000000000000, u'attachment': u'', u'type': 2, u'proofs': [{u'publicKey': u'B2Khd89jtnpuzGdnyGRcnKycZMBCo6PsotFcWWi1wMDV', u'proofType': u'Curve25519', u'signature': u'4VkfFztUQUPBTcKWBLrwcPfSgtHnAuHYYyWSMfVAu2Z1WZyWE2i5VPBghCkJCJCacqHjALKHr8qRGD9PW6WTBZU'}], u'recipient': u'AU7nJLcT1mThXGTT1KDkoAtfPzc82Sgay1V', u'id': u'Mv2WZyurYtKAMhdFazvPZy2Nt8NapmHuwvAR8KKrbog'}]
+```
+{
+	'address': 'AU8R9ri7eG968zuJuLQVLMiUzRNXvQwNPwE',
+	'regular': 109010000000, 		# regular balance
+	'available': 108910000000,  		# available balance (regular - leased out)
+	'effective': 108910000000,  		# effective balance (regular - leases out + leased in)
+	'mintingAverage': 108909964800,  	# for minter used
+	'height': 643936
+}
 ```
 
-To exit the Python console, press `Ctrl + D` or type "exit()"
-```python
->>> exit()
-```
+The ```available``` balance is the actual balance which wallet currently could use (100000000 = 1 VEE).
 
-#### Sample Code
+#### Step 4: Make payment transaction
 
-```python
-import base58
-import datetime
-import pyvsys as pv
-from pyvsys import Account
-from pyvsys.error import *
-
-
-def test_payment():
-    # set chain
-    ts_chain = pv.testnet_chain()
-
-    # get block height
-    try:
-        height = ts_chain.height()
-        print("The current block height of the chain: {}".format(height))
-    except NetworkException as ex:
-        # Handle Network issue here
-        print("Failed to get block height: {}".format(ex))
-        return False
-
-    # create / restore account
-    try:
-        # retrieve account by private key
-        private_key = "XXXXXXXXXX"
-        my_account = Account(chain=ts_chain, private_key=private_key)
-        # create recipient with address
-        recipient_address = "XXXXXXXXXXXXXXXXX"
-        recipient = Account(chain=ts_chain, address=recipient_address)
-    except InvalidParameterException as ex:
-        # Handle Invalid Parameter issue here
-        print("Invalid Parameter: {}".format(ex))
-        return False
-    except InvalidAddressException as ex:
-        # Handle Invalid Address issue here
-        print("Invalid Address: {}".format(ex))
-        return False
-
-    # send payment (100000000 = 1 VEE)
-    try:
-        print("========Do payment transaction===========")
-        resp = my_account.send_payment(recipient, amount=100000000)
-        print("Payment TX result: {}".format(resp))
-        print("Transaction ID: {}".format(resp['id']))
-        display_time = datetime.datetime.fromtimestamp(resp['timestamp'] // 1000000000)
-        print("Time: {}".format(display_time))
-        sender_public_key = base58.b58decode(resp['proofs'][0]['publicKey'])
-        sender_address = ts_chain.public_key_to_address(sender_public_key)
-        print("From: {}".format(sender_address))
-        print("To: {}".format(resp['recipient']))
-        print("Amount: {}".format(resp['amount']))
-        print("Transaction fee: {}".format(resp['fee']))
-    except InvalidParameterException as ex:
-        # Handle Invalid Parameter issue here
-        print("Invalid Parameter: {}".format(ex))
-        return False
-    except MissingPrivateKeyException:
-        # Handle Missing Private Key issue here
-        print("No private key for `my_account`")
-        return False
-    except InvalidAddressException as ex:
-        # Handle Invalid Address issue here
-        print("Invalid Address: {}".format(ex))
-        return False
-    except InsufficientBalanceException:
-        # Handle Insufficient Balance issue here
-        print("Insufficient Balance.")
-        return False
-    except NetworkException as ex:
-        # Handle Network issue here
-        print("Failed to get HTTP response: {}".format(ex))
-        return False
-
-    # check payment history
-    try:
-        print("========Check payment history===========")
-        history = my_account.get_tx_history(10)
-        print("Payment history: {}".format(history))
-        for record in history:
-            sender_public_key = base58.b58decode(resp['proofs'][0]['publicKey'])
-            sender_address = ts_chain.public_key_to_address(sender_public_key)
-            if sender_address == my_account.address:
-                print("####### Send #######")
-
-            else:
-                print("####### Received #######")
-            print("From: {}".format(sender_address))
-            print("To: {}".format(record['recipient']))
-            print("Transaction ID: {}".format(record['id']))
-            display_time = datetime.datetime.fromtimestamp(resp['timestamp'] // 1000000000)
-            print("Time: {}".format(display_time))
-            print("Amount: {}".format(record['amount']))
-            print("Transaction fee: {}".format(record['fee']))
-    except InvalidParameterException as ex:
-        # Handle Invalid Parameter issue here
-        print("Invalid Parameter: {}".format(ex))
-        return False
-    except MissingAddressException:
-        # Handle Address issue here
-        print("No address for `my_account`")
-        return False
-    except NetworkException as ex:
-        # Handle Network issue here
-        print("Failed to get HTTP response: {}".format(ex))
-        return False
-    return True
-
-
-if __name__ == "__main__":
-    test_payment()
-```
-
-To run it, save above python script to your disk, for example, "sample.py". Finally, execute the command
+Use HTTP POST to call /vee/payment API.
 
 ```shell
-$ python3 sample.py
+$ curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'api_key: <full node api key>' -d '{ \ 
+   "amount": 100000000, \ 
+   "fee": 10000000, \ 
+   "feeScale": 100, \ 
+   "sender": "ATtRykARbyJS1RwNsA6Rn1Um3S7FuVSovHK", \ 
+   "attachment": "", \ 
+   "recipient": "ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX" \ 
+ }' 'http://<full node ip>:9922/vee/payment'
+```
+
+In request,
+```amount``` is the payment amount. 100000000 = 1 VEE.
+```fee``` is the transaction fee. The mininum transaction fee is 10000000(0.1 VEE).
+```feeScale ``` currently is a fixed value. It should be 100.
+```sender ``` is the sender wallet address.
+```recipient ``` is the recipient wallet address.
+```attachment ``` could be any text (max 140 characters) with base58 encoding.
+
+
+Response:
+
+```
+{
+  "type": 2,
+  "id": "EoNQyNouEKg8pDcEEPY2dJL9FMQx61YFk1Sn5EJN8H7K",
+  "fee": 10000000,
+  "timestamp": 1544083814291691000,
+  "proofs": [
+    {
+      "proofType": "Curve25519",
+      "publicKey": "3orvgyRKf45FRyiCkcA3CzAGDvyEpBpXZzYGEGZnpZK5",
+      "signature": "t1X2zmw5a2b9iaLgtsHyHKgEmKo6GCFuMFQsZNqj8ZkzpVbRKhWUttqUDfcjzcn5w7VgVVvf8cetr1mh2d2xypQ"
+    }
+  ],
+  "recipient": "ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX",
+  "feeScale": 100,
+  "amount": 100000000,
+  "attachment": ""
+}
+```
+
+#### Step 5: Check payment transaction
+
+Use HTTP GET to call /transactions/address/{address}/limit/{limit} API. For example,
+
+```shell
+$ curl -X GET --header 'Accept: application/json' 'http://<full node ip>:9922/transactions/address/ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX/limit/5'
+```
+
+Response:
+
+```
+[
+  [
+    {
+      "type": 2,
+      "id": "EoNQyNouEKg8pDcEEPY2dJL9FMQx61YFk1Sn5EJN8H7K",
+      "fee": 10000000,
+      "timestamp": 1544083814291691000,
+      "proofs": [
+        {
+          "proofType": "Curve25519",
+          "publicKey": "3orvgyRKf45FRyiCkcA3CzAGDvyEpBpXZzYGEGZnpZK5",
+          "signature": "t1X2zmw5a2b9iaLgtsHyHKgEmKo6GCFuMFQsZNqj8ZkzpVbRKhWUttqUDfcjzcn5w7VgVVvf8cetr1mh2d2xypQ"
+        }
+      ],
+      "recipient": "ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX",
+      "feeScale": 100,
+      "amount": 100000000,
+      "attachment": "",
+      "status": "Success",
+      "feeCharged": 10000000
+    },
+    {
+      "type": 4,
+      "id": "FiMiErppddPfFCmehu1ziKNTqyzBFsLRj6gh9y45JKKD",
+      "fee": 10000000,
+      "timestamp": 1543569020372515800,
+      "proofs": [
+        {
+          "proofType": "Curve25519",
+          "publicKey": "B2Khd89jtnpuzGdnyGRcnKycZMBCo6PsotFcWWi1wMDV",
+          "signature": "2hpsVXZVs2Wmg5ixD8PqvMJoC3CAqgTqvapYkuFAxbLvoyXRu45q9HXZQyqCzHeiHocGFM8phPkmDuM566Xu59em"
+        }
+      ],
+      "feeScale": 100,
+      "leaseId": "D8mGb2YSGyKr5Q3WATnpQP8JvyDdteXwieo5khwsTEyY",
+      "status": "Success",
+      "feeCharged": 10000000,
+      "lease": {
+        "type": 3,
+        "id": "D8mGb2YSGyKr5Q3WATnpQP8JvyDdteXwieo5khwsTEyY",
+        "fee": 10000000,
+        "timestamp": 1543569009108564000,
+        "proofs": [
+          {
+            "proofType": "Curve25519",
+            "publicKey": "B2Khd89jtnpuzGdnyGRcnKycZMBCo6PsotFcWWi1wMDV",
+            "signature": "8TDUgnkNbrPL6VMLFzDnhZvABfRqXitFX46mmvpohsdeRHKaNtWCs5C7m6avaUH2NjiFS7jGFov1CY5s3W8Zc5V"
+          }
+        ],
+        "amount": 100000000,
+        "recipient": "AU6GsBinGPqW8zUuvmjgwpBNLfyyTU3p83Q",
+        "feeScale": 100
+      }
+    },
+    {
+      "type": 3,
+      "id": "D8mGb2YSGyKr5Q3WATnpQP8JvyDdteXwieo5khwsTEyY",
+      "fee": 10000000,
+      "timestamp": 1543569009108564000,
+      "proofs": [
+        {
+          "proofType": "Curve25519",
+          "publicKey": "B2Khd89jtnpuzGdnyGRcnKycZMBCo6PsotFcWWi1wMDV",
+          "signature": "8TDUgnkNbrPL6VMLFzDnhZvABfRqXitFX46mmvpohsdeRHKaNtWCs5C7m6avaUH2NjiFS7jGFov1CY5s3W8Zc5V"
+        }
+      ],
+      "amount": 100000000,
+      "recipient": "AU6GsBinGPqW8zUuvmjgwpBNLfyyTU3p83Q",
+      "feeScale": 100,
+      "status": "Success",
+      "feeCharged": 10000000
+    },
+    {
+      "type": 2,
+      "id": "He17g3JXtbXgMiWCTGwnNMPfvfFH5tvyJfYZ7BiWGBZK",
+      "fee": 10000000,
+      "timestamp": 1543568995612184000,
+      "proofs": [
+        {
+          "proofType": "Curve25519",
+          "publicKey": "CbUPwcCJaMqYSjZGXy4LrkTfV2ncP27Chqyd2QKXfJxn",
+          "signature": "24fNpVr8qjrKuDNd8JSeZgkSa4BuS44kxupiAYPHxCbbPMBs2DyT7VDnqAWsJkYZxXWadqiQs7HFxW9uVULrGAtt"
+        }
+      ],
+      "recipient": "ATt6P4vSpBvBTHdV5V9PJEHMFp4msJ1fkkX",
+      "feeScale": 100,
+      "amount": 100000000,
+      "attachment": "",
+      "status": "Success",
+      "feeCharged": 10000000
+    },
+    {
+      "type": 2,
+      "id": "2FVTJUpUJAhZJWkVYHHCG4nRXkYqwQcKsGEK8uwx3A58",
+      "fee": 10000000,
+      "timestamp": 1543568982176328000,
+      "proofs": [
+        {
+          "proofType": "Curve25519",
+          "publicKey": "B2Khd89jtnpuzGdnyGRcnKycZMBCo6PsotFcWWi1wMDV",
+          "signature": "3DShPFQLidR1nbTKDrrhpp6SZdiL1hKtjYaGANzGuaWqjpGggPgtrCzw5XYXXktt2sFgWnmFVfTf4gNkmNPNyS2v"
+        }
+      ],
+      "recipient": "AU6GsBinGPqW8zUuvmjgwpBNLfyyTU3p83Q",
+      "feeScale": 100,
+      "amount": 100000000,
+      "attachment": "",
+      "status": "Success",
+      "feeCharged": 10000000
+    }
+  ]
+]
+```
+
+Some common id of transaction types:
+
+```
+2 = Payment transaction
+3 = Lease transaction
+4 = Cancel lease transaction
+5 = Minting transaction
 ```
