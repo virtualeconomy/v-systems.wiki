@@ -1,6 +1,4 @@
-# Exchange Integration FAQ
-
-## Full Node related question
+# Full Node related question
 ### 1. My full node program is crashed. How to make the node stable?
 
 **Answer:** Please check the log. If it is caused by out of memory, we suggest you increase your RAM. The standard requirement is 16G. For more hardware requirement, please refer to [this part](https://github.com/virtualeconomy/vsys/wiki/Instructions-for-Exchanges#hardware).
@@ -9,7 +7,7 @@
 
 **Answer:** The **api-key-hash** in config should set to your own password, not using the default hash. And we suggest the exchange modify firewall rule and **not open 9922 in public** network, only for internal network using.
 
-## Swagger & cURL related question
+# Swagger & cURL related question
 ### 1. When I called API, I got "Provided API key is not correct" error. How can I solve it?
 
 **Answer:** Firstly, make sure the full node you connect is owned by you. Then you should have set the api-key-hash in config (reference [here](https://github.com/virtualeconomy/vsys/wiki/Instructions-for-Exchanges#step-2-configuration)). If configure well, remember your orginal API key. 
@@ -43,7 +41,7 @@ vsys {
 ```
 Then, all accounts data will store in ```<block data folder path>/wallet/wallet.dat``` file. It would better to backup this file in scheduled task.
 
-## Pyvsys related question
+# Pyvsys related question
 ### 1. When I create API wrapper, how to fill the API key field?
 
 **Answer:** Just left API key field empty. Like this,
@@ -77,7 +75,7 @@ print(acc.get_info())
 
 If it works, please check your previous code. Otherwise, it should be network issue. Please check the network.
 
-## Balance & Payment related question
+# Balance & Payment related question
 ### 1. When I check balance, I get a lot of field like 'regular', 'available', 'effective', 'mintingAverage'. Which field is the actual final balance?
 
 **Answer:** The ```available``` balance is the actual balance which account currently could use.
