@@ -515,3 +515,6 @@ Some common id of transaction types:
 4 = Cancel lease transaction
 5 = Minting transaction
 ```
+
+## FAQ
+* [[Exchange Integration FAQ]]
