@@ -30,6 +30,7 @@
 
 ## Exchanges Related Documents
 * [[Instructions for Exchanges]]
+* [[Exchange Integration FAQ]]
 
 ## Other Tools
 * [Wallet Generator (Scala)](https://github.com/virtualeconomy/vsys-wallet-generator)
