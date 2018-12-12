@@ -44,15 +44,6 @@ OpenJDK Runtime Environment (build 1.8.0_181-8u181-b13-0ubuntu0.16.04.1-b13)
 OpenJDK 64-Bit Server VM (build 25.181-b13, mixed mode)
 ```
 
-Install Python and PIP in your machine.
-Both Python 2.7 and 3 are supported. In this instruction, we just use Python 3.6 as example.
-
-```shell
-$ sudo apt-get install python3.6 python3-dev
-$ curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
-$ python3 get-pip.py
-```
-
 Install Scala Build Tool (SBT) if you want to compile vsys node project
 
 ```shell
