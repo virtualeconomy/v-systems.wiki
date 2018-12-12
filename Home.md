@@ -30,6 +30,7 @@
 
 ## Exchanges Related Documents
 * [[Instructions for Exchanges]]
+* [[交易所对接指南(中文)]]
 * [[Exchange Integration FAQ]]
 
 ## Other Tools
