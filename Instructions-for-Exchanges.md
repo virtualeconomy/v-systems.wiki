@@ -1,5 +1,7 @@
 # Instructions for Exchanges
-The purpose of this document is to describe how to interface your exchange with the V System(VSYS) blockchain step-by-step.
+The purpose of this document is to describe how to interface your exchange with the V System (VSYS) blockchain step-by-step.
+
+交易所对接指南(中文版)点击[这里](https://github.com/virtualeconomy/vsys/wiki/%E4%BA%A4%E6%98%93%E6%89%80%E5%AF%B9%E6%8E%A5%E6%8C%87%E5%8D%97%28%E4%B8%AD%E6%96%87%29)
 
 # Preparation
 
@@ -203,7 +205,9 @@ $ screen -x vsys-node
 
 ## Full Node API Operation
 
-Every full node provides RESTful API for interaction with chain. The RESTful API service will use port 9922. For security reason, we suggest the exchange modify firewall rule and **not open 9922 in public network**, only for internal network using. You could use the following method to call APIs.
+Security warning: Every full node provides RESTful API for interaction with chain. The RESTful API service will use port 9922. For security reason, we suggest the exchange modify firewall rule and **not open 9922 in public network**, only for internal network using. 
+
+You could use the following method to call APIs.
 
 
 ### Use Python Client (Method 1)
@@ -227,7 +231,7 @@ $ sudo apt-get install curl
 To test connection, you could use
 
 ```shell
-$ curl -X GET --header 'Accept: application/json' 'http://<full node ip>:9922/blocks/height'
+$ curl -X GET 'http://<full node ip>:9922/blocks/height'
 ```
 
 If success, you will get more or less like the following response:
@@ -277,7 +281,7 @@ Once you known the seed, you can recover the wallet by [wallet-generator](https:
 Use HTTP GET calling /addresses API to get all addresses:
 
 ```shell
-$ curl -X GET --header 'Accept: application/json' --header 'api_key: <full node api key>' 'http://<full node ip>:9922/addresses'
+$ curl -X GET 'http://<full node ip>:9922/addresses'
 ```
 
 Response:
@@ -300,7 +304,7 @@ Response:
 As more and more wallets created, it is better to query the wallet address with number limit. You can use HTTP GET /addresses/seq/{from}/{to} to get any range of addresses. For example:
 
 ```shell
-$ curl -X GET --header 'Accept: application/json' --header 'api_key: <full node api key>' 'http://<full node ip>:19922/addresses/seq/5/10'
+$ curl -X GET 'http://<full node ip>:19922/addresses/seq/5/10'
 ```
 
 Response:
@@ -318,7 +322,7 @@ Response:
 To check balance of address, use HTTP GET to call /addresses/balance/details/{address}
 
 ```shell
-$ curl -X GET --header 'Accept: application/json' --header 'api_key: <full node api key>' 'http://<full node ip>:9922/addresses/balance/details/AU8R9ri7eG968zuJuLQVLMiUzRNXvQwNPwE'
+$ curl -X GET 'http://<full node ip>:9922/addresses/balance/details/AU8R9ri7eG968zuJuLQVLMiUzRNXvQwNPwE'
 ```
 
 Response:
