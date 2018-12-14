@@ -347,11 +347,17 @@ $ curl -X POST --header 'Content-Type: application/json' --header 'Accept: appli
 ```
 
 In request,
+
 ```amount``` is the payment amount. 100000000 = 1 VSYS.
+
 ```fee``` is the transaction fee. The mininum transaction fee is 10000000(0.1 VSYS).
+
 ```feeScale ``` currently is a fixed value. It should be 100.
+
 ```sender ``` is the sender wallet address.
+
 ```recipient ``` is the recipient wallet address.
+
 ```attachment ``` could be any text (max 140 characters) with base58 encoding.
 
 
