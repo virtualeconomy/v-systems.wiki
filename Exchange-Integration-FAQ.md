@@ -87,3 +87,7 @@ If it works, please check your previous code. Otherwise, it should be network is
 ### 3. How to fill fee scale field?
 
 **Answer:** In current version, the fee scale is a fixed value. It should be 100.
+
+### 4. How many block should we wait for a transaction to be final?
+
+**Answer:** The waiting blocks should be **M * super_node_num + 1** (M = max accept waiting minutes since transaction sent). The greater confirmations you wait, the less false confirm in chain case will be occurred. Currently, super node num is 15. So we suggest the waiting blocks are more than 15. For example, if you just sent a transaction and you could wait 2 minutes to confirm the transaction in chain, then waiting blocks should be 2*15+1=31.
