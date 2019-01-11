@@ -21,12 +21,11 @@
 ## V Client
 * [V Wallet](https://github.com/virtualeconomy/v-wallet-gui)
 * [How to Use V Wallet (English)](https://github.com/virtualeconomy/v-systems/wiki/How-to-use-VSYS-Wallet)
-* [如何使用V钱包客户端 (中文)](https://github.com/virtualeconomy/v-systems/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8VSYS%E9%92%B1%E5%8C%85%E5%AE%A2%E6%88%B7%E7%AB%AF)
-
+* [[如何使用V钱包客户端 (中文)]]
 ## Mobile Applications
 * [V Cold Wallet](https://github.com/virtualeconomy/v-cold-android)
 * [[How to Use V Cold Wallet (English)]]
-* [如何使用V冷钱包 (中文)](https://github.com/virtualeconomy/v-systems/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%86%B7%E9%92%B1%E5%8C%85)
+* [[如何使用V冷钱包 (中文)]]
 
 ## Exchanges Related Documents
 * [[Instructions for Exchanges]]
