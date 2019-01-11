@@ -1,4 +1,4 @@
-This page is for mainnet. To install testnet node, please go to [[How to install V testnet Node]] 
+This page is for mainnet. To install testnet node, please go to [[How to install V Systems testnet Node]] 
 
 # Install JRE 1.8
 
