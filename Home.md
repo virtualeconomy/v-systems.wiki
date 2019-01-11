@@ -3,7 +3,7 @@
 * [Supernode Proof of Stake (SPoS) White Paper](https://vee.tech/pdf/spos.pdf)
 * [[V Systems Official Resources]]
 
-# V System(VSYS) Applications
+# V Systems (VSYS) Applications
 ## V Systems Full Node
 ### Source Code and Release
 * [V Systems Full Node](https://github.com/virtualeconomy/v-systems)
@@ -19,7 +19,7 @@
 
 
 ## V Web Client
-* [V Wallet](https://github.com/virtualeconomy/v-wallet-gui)
+* [V Wallet GUI](https://github.com/virtualeconomy/v-wallet-gui)
 * [[How to use V Wallet (English)]]
 * [[如何使用V钱包客户端 (中文)]]
 ## Mobile Applications
