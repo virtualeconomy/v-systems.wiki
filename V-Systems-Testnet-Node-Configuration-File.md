@@ -1,8 +1,8 @@
-# VSYS Node Configuration Parameters
+# V Systems Node Configuration Parameters
 ## TestNet config in DEB-packages
 If you use DEB-packages to install a node, they also contain configuration files which override some parameters specific to the network:
 
-https://github.com/virtualeconomy/vsys/blob/master/vee-testnet.conf
+https://github.com/virtualeconomy/vsys/blob/master/vsys-testnet.conf
 
 ## Wallet and Data Location
 `directory` should set the local path of your machine
@@ -20,7 +20,7 @@ Parameter `port` could be your own port number, the default port number is `9923
 
 ## Wallet Setting
 
-In `wallet` section you can configure wallet built in VSYS node.
+In `wallet` section you can configure wallet built in V Systems node.
 
 Use file parameter to set the path to the wallet file. By default, the path to the file is calculated relative to the base application directory.
 
