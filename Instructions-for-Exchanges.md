@@ -203,7 +203,7 @@ You could use the following method to call APIs.
 
 ### Use Python SDK (Method 1)
 
-If you use python to do integration, we strongly suggest you use [pyvsystems](https://github.com/virtualeconomy/pyvsystems) project. The pyvsystems specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYS-User-Guide-Specification-%28English%29).
+If you use python to do integration, we strongly suggest you use [pyvsystems](https://github.com/virtualeconomy/pyvsystems) project. The pyvsystems specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).
 
 ### Use Swagger (Method 2)
 
