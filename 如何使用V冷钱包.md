@@ -1,9 +1,9 @@
-# 如何使用VSYS冷钱包
+# 如何使用V冷钱包
 ## 1.简介
-我们的钱包用于保障存储VSYScoin的安全性。关键功能是离线状态下生成和存储私钥。在热钱包的帮助下，您可以以非常安全的方式做任何钱包应该做的事情。要使用冷钱包，您应准备Android版本不低于4.1的备用手机。
+我们的钱包用于保障存储VSYS币的安全性。关键功能是离线状态下生成和存储私钥。在热钱包的帮助下，您可以以非常安全的方式做任何钱包应该做的事情。要使用冷钱包，您应准备Android版本不低于4.1的备用手机。
 
 ## 2.安装
-* 从[这里](https://github.com/virtualeconomy/vsys-cold-android/releases)下载或者从excelsia/vsys-cold-android编译自己的apk
+* 从[这里](https://github.com/virtualeconomy/v-cold-android/releases)下载或者从virtualeconomy/v-cold-android编译自己的apk
 * 在Android手机上安装（平板电脑未优化）
 * 从现在开始**关闭你的wifi，蓝牙和数据流量开关**，让你的手机远离互联网，永远不要打开它们。
 
