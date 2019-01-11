@@ -1,7 +1,7 @@
 # Instructions for Exchanges
-The purpose of this document is to describe how to interface your exchange with the V System (VSYS) blockchain step-by-step.
+The purpose of this document is to describe how to interface your exchange with the V Systems (VSYS) blockchain step-by-step.
 
-交易所对接指南(中文版)点击[这里](https://github.com/virtualeconomy/vsys/wiki/%E4%BA%A4%E6%98%93%E6%89%80%E5%AF%B9%E6%8E%A5%E6%8C%87%E5%8D%97%28%E4%B8%AD%E6%96%87%29)
+交易所对接指南(中文版)点击[这里](https://github.com/virtualeconomy/v-systems/wiki/%E4%BA%A4%E6%98%93%E6%89%80%E5%AF%B9%E6%8E%A5%E6%8C%87%E5%8D%97%28%E4%B8%AD%E6%96%87%29)
 
 # Preparation
 
@@ -44,7 +44,7 @@ OpenJDK Runtime Environment (build 1.8.0_181-8u181-b13-0ubuntu0.16.04.1-b13)
 OpenJDK 64-Bit Server VM (build 25.181-b13, mixed mode)
 ```
 
-Install Scala Build Tool (SBT) if you want to compile vsys node project
+Install Scala Build Tool (SBT) if you want to compile v systems node project
 
 ```shell
 $ echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
@@ -60,7 +60,7 @@ $ sudo apt-get install unzip
 $ sudo apt-get install git-core
 ```
 
-## Start VSYS full node
+## Start V Systems full node
 
 ### Step 1: Prepare
 
@@ -71,21 +71,21 @@ There is two ways to prepare to node program file. Choose the solution as you wa
 Download source code from GitHub.
 
 ```shell
-$ git clone https://github.com/virtualeconomy/vsys.git
+$ git clone https://github.com/virtualeconomy/v-systems.git
 $ cd vsys
 ```
 
-Then compile by SBT. If you want to compile TestNet VSYS node,
+Then compile by SBT. If you want to compile TestNet V Systems node,
 
 ```shell
-# Compile TestNet VSYS node
+# Compile TestNet V Systems node
 $ sbt -Dnetwork=testnet packageAll
 ```
 
-Or otherwise, if you want to compile MainNet VSYS node,
+Or otherwise, if you want to compile MainNet V Systems node,
 
 ```shell
-# Compile MainNet VSYS node
+# Compile MainNet V Systems node
 $ sbt packageAll
 ```
 
@@ -100,7 +100,7 @@ $ cd ../vsys-node
 
 #### Download compiled file (Method 2)
 
-If you do not want to compile souce code, you could download the lastest JAR from https://github.com/virtualeconomy/vsys/releases as well.
+If you do not want to compile souce code, you could download the lastest JAR from https://github.com/virtualeconomy/v-systems/releases as well.
 
 Choose **vsys-all-[version].jar** and save to your own path as you want.
 
@@ -109,7 +109,7 @@ Choose **vsys-all-[version].jar** and save to your own path as you want.
 Set your configuration file.
 
 ```
-# VSYS node settings
+# V Systems node settings
 vsys {
   # Path Settings
   directory = <block data folder path>
@@ -129,7 +129,7 @@ vsys {
   wallet {
     # Password to protect wallet file
     password = ""
-    # Wallet seed as BASE58 string
+    # Wallet seed as string
     # seed = ""
   }
   # Blockchain settings
@@ -160,7 +160,7 @@ vsys {
 #### Some key points of configuration
 * The **directory** should be set to your own path.
 
-* It is better to choose more than 3 peers to fill the **known-peers** field. You could check known-peers via VSYS explorer. Some known-peers for current reference:
+* It is better to choose more than 3 peers to fill the **known-peers** field. You could check known-peers via V explorer. Some known-peers for current reference:
 
 	```
 	# For TestNet
@@ -265,7 +265,7 @@ Response:
 }
 ```
 
-Once you known the seed, you can recover the wallet by [wallet-generator](https://github.com/virtualeconomy/vsys-wallet-generator)
+Once you known the seed, you can recover the wallet by [wallet-generator](https://github.com/virtualeconomy/v-wallet-generator)
 
 #### Step 3: Check address and balance
 
