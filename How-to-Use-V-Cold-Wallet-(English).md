@@ -1,12 +1,12 @@
-# How to Use VSYS-cold-wallet
+# How to Use V-cold-wallet
 [[如何使用冷钱包]]
 ## 1. Introduction
 Our wallet is used to store VSYS coin in security. The key feature is generating and storing private key offline. With the help of a hot wallet, you can do anything that a wallet should do in a extremely secure manner. To use a cold wallet, you should prepare a standby phone with Android version no older than 4.1.
 
 ## 2. Installation
 * Download .apk from 
-[Release](https://github.com/virtualeconomy/vsys-cold-android/releases)，
-or compile yourself from virtualeconomy/vsys-cold-android 
+[Release](https://github.com/virtualeconomy/v-cold-android/releases)，
+or compile yourself from virtualeconomy/v-cold-android 
 * Install on your android phone （tablets are not optimized)
 * Keep your phone from internet via **switch off your wifi, bluetooch and cellular from now on and never switch them on forever**.
 
