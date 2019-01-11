@@ -1,21 +1,21 @@
 # Introduction
-* [V System White Paper](https://vee.tech/pdf/vee.pdf)
+* [V Systems White Paper](https://vee.tech/pdf/vee.pdf)
 * [Supernode Proof of Stake (SPoS) White Paper](https://vee.tech/pdf/spos.pdf)
-* [[VEE System Official Resources]]
+* [[V Systems Official Resources]]
 
 # V System(VSYS) Applications
-## V System Full Node
+## V Systems Full Node
 ### Source Code and Release
-* [V System Full Node](https://github.com/virtualeconomy/v-systems)
-* [V System Release](https://github.com/virtualeconomy/v-systems/releases)
+* [V Systems Full Node](https://github.com/virtualeconomy/v-systems)
+* [V Systems Release](https://github.com/virtualeconomy/v-systems/releases)
 ### Testnet Installation and Configuration
-* [[How to Install VSYS Testnet Node]]
-* [[VSYS Testnet Node Configuration File]]
+* [[How to Install V Systems Testnet Node]]
+* [[V Systems Testnet Node Configuration File]]
 ### Mainnet Installation and Configuration
-* [[How to Install VSYS Mainnet Node]]
-* [[VSYS Mainnet Node Configuration File]]
+* [[How to Install V Systems Mainnet Node]]
+* [[V Systems Mainnet Node Configuration File]]
 ### Supernodes Deployment
-* [[How to Deploy Supernodes in VSYS Blockchain]]
+* [[How to Deploy Supernodes in V Systems Blockchain]]
 
 
 ## V Client
