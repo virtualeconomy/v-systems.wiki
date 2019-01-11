@@ -1,6 +1,6 @@
-# 如何使用VSYS钱包客户端
+# 如何使用V钱包客户端
 
-使用VSYS钱包: [http://wallet.vee.tech](http://wallet.vee.tech)
+使用V钱包: [http://wallet.v.systems](http://wallet.v.systems)
 ## 1.简介
 我们的钱包功能包括基本的发送与接收、租赁与取消租赁，另外还支持多地址账户，并可以监控冷钱包以及使用冷钱包进行交易。
 
