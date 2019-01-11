@@ -32,36 +32,36 @@ There are two types of deb packages of vsys nodes: with upstart loader and syste
 ## Installation from an Upstart deb package
 You should use the deb with Upstart if you have an operating system **Ubuntu < 15.04**.
 
-Just download or build latest vee deb and install it with 
+Just download or build latest vsys deb and install it with 
 
 ```
-sudo dpkg -i vee*.deb
+sudo dpkg -i vsys*.deb
 ```
-Now it's time to check your vee config! 
+Now it's time to check your vsys config! 
 
 Upstart users can start the node with 
 
 ```
-sudo service vee-testnet start 
+sudo service vsys-testnet start 
 ```
 and enable autoload on start with 
 
 ```
-sudo update-rc.d vee-testnet defaults
+sudo update-rc.d vsys-testnet defaults
 ```
-You can find vee app logs in /var/log/upstart/ folder like that 
+You can find vsys app logs in /var/log/upstart/ folder like that 
 
 ```
-tail -f /var/log/upstart/vee-testnet.log
+tail -f /var/log/upstart/vsys-testnet.log
 ```
 
-Default vee directory (for wallet, blockchain and other node files) is `/var/lib/vee-testnet/.vee/`. If you want to change vee directory, you should change **directory** in `/etc/vee-testnet/vee.conf`.
+Default vsys directory (for wallet, blockchain and other node files) is `/var/lib/vsys-testnet/.vsys/`. If you want to change vsys directory, you should change **directory** in `/etc/vsys-testnet/vsys.conf`.
 
 ```
-sudo vi /etc/vee-testnet/vee.conf
+sudo vi /etc/vsys-testnet/vsys.conf
 ```
 ```
-vee {
+vsys {
   directory = <set to your path>
   logging-level = DEBUG
   ...
@@ -70,47 +70,47 @@ vee {
 ## Installation from Systemd deb package
 You should use the deb with Systemd if you have an operating system **Ubuntu >= 15.04** or **latest Debian releases**.
 
-Just download latest vee deb and install it with 
+Just download latest vsys deb and install it with 
 
 ```
-sudo dpkg -i vee*.deb
+sudo dpkg -i vsys*.deb
 ```
 
-Now it's time to check your vee config! It's embedded into the deb package and unpacked to /usr/share/vee-testnet/conf/vee.conf and symlinked to /etc/vee-testnet/vee.conf. Please read [this](https://github.com/excelsia/vee/wiki/VEE-Testnet-Node-Configuration-File) and edit vee config with caution.
+Now it's time to check your vsys config! It's embedded into the deb package and unpacked to /usr/share/vsys-testnet/conf/vsys.conf and symlinked to /etc/vsys-testnet/vsys.conf. Please read [this](https://github.com/excelsia/vsys/wiki/vsys-Testnet-Node-Configuration-File) and edit vsys config with caution.
 
 Systemd users can start the node with 
 
 ```
-sudo systemctl start vee-testnet.service 
+sudo systemctl start vsys-testnet.service 
 ```
  
  and enable autoload on start with 
  
 ```
-sudo systemctl enable vee-testnet.service
+sudo systemctl enable vsys-testnet.service
 ```
 
-Systemd users can find vee app logs in journald storage like that 
+Systemd users can find vsys app logs in journald storage like that 
 
 ```
-journalctl -u vee.service -f
+journalctl -u vsys.service -f
 ```
 You can read about journald tips here.
 
-Default vee directory (for wallet, blockchain and other node files) is /var/lib/vee-testnet/.vee/. If you want to change vee directory, you should change **directory** in /etc/vee-testnet/vee.conf 
+Default vsys directory (for wallet, blockchain and other node files) is /var/lib/vsys-testnet/.vsys/. If you want to change vsys directory, you should change **directory** in /etc/vsys-testnet/vsys.conf 
 
 ```
-sudo vi /etc/vee-testnet/vee.conf
+sudo vi /etc/vsys-testnet/vsys.conf
 ```
 ```
-vee {
+vsys {
   directory = <set to your path>
   logging-level = DEBUG
   ...
 ```
 
 # Installation for advanced users
-Download or build latest version of `vsys.jar` and required configuration file for testnet to any folder, for example `/opt/vee`.
+Download or build latest version of `vsys.jar` and required configuration file for testnet to any folder, for example `/opt/vsys`.
 
 Check out the configuration file, it is very important!!! On this depends the safety of your wallet and money.
 
@@ -118,10 +118,10 @@ Just open it via your favorite text editor, read the documentation of the config
 
 Then start console, navigate to the folder with the jar file with the command 
 ```
-cd /opt/vee
+cd /opt/vsys
 ```
-and start vee node with command 
+and start vsys node with command 
 ```
-java -jar vsys.jar vee-config.conf
+java -jar vsys.jar vsys-config.conf
 ```
 Now you can write a script to run every node, which you like and use it! I hope it's worth it!
