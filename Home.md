@@ -26,6 +26,8 @@
 * [V Cold Wallet](https://github.com/virtualeconomy/v-cold-android)
 * [[How to Use V Cold Wallet (English)]]
 * [[如何使用V冷钱包 (中文)]]
+* [[V Coin Walk Wallet Instructions (English)]]
+* [[V幣Walk Wallet數字貨幣錢包簡介 (中文)]]
 
 ## Exchanges Related Documents
 * [[Instructions for Exchanges]]
