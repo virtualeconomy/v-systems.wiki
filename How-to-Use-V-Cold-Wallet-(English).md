@@ -1,5 +1,5 @@
 # How to Use V-cold-wallet
-[[如何使用冷钱包]]
+[[如何使用V冷钱包 (中文)]]
 ## 1. Introduction
 Our wallet is used to store VSYS coin in security. The key feature is generating and storing private key offline. With the help of a hot wallet, you can do anything that a wallet should do in a extremely secure manner. To use a cold wallet, you should prepare a standby phone with Android version no older than 4.1.
 
