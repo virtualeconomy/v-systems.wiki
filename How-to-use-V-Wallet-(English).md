@@ -1,4 +1,4 @@
-# How to use VSYS-Wallet
+# How to use V-Wallet
 [[如何使用V钱包客户端 (中文)]]
 
 Use V Wallet: [http://wallet.v.systems](http://wallet.v.systems)
