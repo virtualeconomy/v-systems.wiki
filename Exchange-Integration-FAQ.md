@@ -1,7 +1,7 @@
 # Full Node related question
 ### 1. My full node program is crashed. How to make the node stable?
 
-**Answer:** Please check the log. If it is caused by out of memory, we suggest you increase your RAM. The standard requirement is 16G. For more hardware requirement, please refer to [this part](https://github.com/virtualeconomy/vsys/wiki/Instructions-for-Exchanges#hardware).
+**Answer:** Please check the log. If it is caused by out of memory, we suggest you increase your RAM. The standard requirement is 16G. For more hardware requirement, please refer to [this part](https://github.com/virtualeconomy/v-systems/wiki/Instructions-for-Exchanges#hardware).
 
 ### 2. Any security issue should exchange pay attention?
 
@@ -10,7 +10,7 @@
 # Swagger & cURL related question
 ### 1. When I called API, I got "Provided API key is not correct" error. How can I solve it?
 
-**Answer:** Firstly, make sure the full node you connect is owned by you. Then you should have set the api-key-hash in config (reference [here](https://github.com/virtualeconomy/vsys/wiki/Instructions-for-Exchanges#step-2-configuration)). If configure well, remember your orginal API key. 
+**Answer:** Firstly, make sure the full node you connect is owned by you. Then you should have set the api-key-hash in config (reference [here](https://github.com/virtualeconomy/v-systems/wiki/Instructions-for-Exchanges#step-2-configuration)). If configure well, remember your orginal API key. 
 
 For swagger, input your API key in top bar and click "Explore". 
 
@@ -33,7 +33,7 @@ $ curl -X GET --header 'api_key: <your api key>' 'http://<full node ip>:9922/wal
 **Answer:** In your configuration file, you should have set the **directory**:
 
 ```
-# VSYS node settings
+# V Systems node settings
 vsys {
   # Path Settings
   directory = <block data folder path>
