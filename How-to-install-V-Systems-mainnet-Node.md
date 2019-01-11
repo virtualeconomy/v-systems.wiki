@@ -77,7 +77,7 @@ Just download latest vsys deb and install it with
 sudo dpkg -i vsys*.deb
 ```
 
-Now it's time to check your vsys config! It's embedded into the deb package and unpacked to /usr/share/vsys/conf/vsys.conf and symlinked to /etc/vsys/vsys.conf. Please read [this](https://github.com/virtualeconomy/vsys/wiki/vsys-Mainnet-Node-Configuration-File) and edit vsys config with caution.
+Now it's time to check your vsys config! It's embedded into the deb package and unpacked to /usr/share/vsys/conf/vsys.conf and symlinked to /etc/vsys/vsys.conf. Please read [[V Systems Mainnet Node Configuration File]] and edit vsys config with caution.
 
 Systemd users can start the node with 
 
