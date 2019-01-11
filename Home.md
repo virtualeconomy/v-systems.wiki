@@ -18,9 +18,9 @@
 * [[How to Deploy Supernodes in V Systems Blockchain]]
 
 
-## V Client
+## V Web Client
 * [V Wallet](https://github.com/virtualeconomy/v-wallet-gui)
-* [How to Use V Wallet (English)](https://github.com/virtualeconomy/v-systems/wiki/How-to-use-VSYS-Wallet)
+* [[How to use V Wallet (English)]]
 * [[如何使用V钱包客户端 (中文)]]
 ## Mobile Applications
 * [V Cold Wallet](https://github.com/virtualeconomy/v-cold-android)
