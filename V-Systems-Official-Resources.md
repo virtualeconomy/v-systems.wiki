@@ -6,3 +6,4 @@
 * [Official Facebook](https://www.facebook.com/V-Systems-222645718678512/)
 * [Official Twitter](https://twitter.com/VSYSCoin)
 * [Official News](https://medium.com/@vsystems)
+* [Official Reddit](https://www.reddit.com/r/V_SYSTEMS)
