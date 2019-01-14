@@ -18,14 +18,15 @@
 * [[How to Deploy Supernodes in V Systems Blockchain]]
 
 
-## V Web Client
-* [V Wallet GUI](https://github.com/virtualeconomy/v-wallet-gui)
+## V Web Wallet
+* Source Code [V Wallet GUI](https://github.com/virtualeconomy/v-wallet-gui)
 * [[How to use V Wallet (English)]]
 * [[如何使用V钱包客户端 (中文)]]
-## Mobile Applications
+## V Mobile Wallet
 * [V Cold Wallet](https://github.com/virtualeconomy/v-cold-android)
 * [[How to Use V Cold Wallet (English)]]
 * [[如何使用V冷钱包 (中文)]]
+## V Walk Wallet (Developed by Walkbank)
 * [[V Coin Walk Wallet Instructions (English)]]
 * [[V幣Walk數字貨幣錢包簡介 (中文)]]
 
