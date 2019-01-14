@@ -4,10 +4,10 @@
 * [[V Systems Official Resources]]
 
 # V Systems (VSYS) Applications
+
 ## V Systems Full Node
-### Source Code and Release
-* [V Systems Full Node](https://github.com/virtualeconomy/v-systems)
-* [V Systems Release](https://github.com/virtualeconomy/v-systems/releases)
+* Source Code: [V Systems Full Node](https://github.com/virtualeconomy/v-systems)
+* Release: [V Systems Release](https://github.com/virtualeconomy/v-systems/releases)
 ### Testnet Installation and Configuration
 * [[How to Install V Systems Testnet Node]]
 * [[V Systems Testnet Node Configuration File]]
@@ -19,11 +19,11 @@
 
 
 ## V Web Wallet
-* Source Code [V Wallet GUI](https://github.com/virtualeconomy/v-wallet-gui)
+* Source Code: [V Wallet GUI](https://github.com/virtualeconomy/v-wallet-gui)
 * [[How to use V Wallet (English)]]
 * [[如何使用V钱包客户端 (中文)]]
 ## V Mobile Wallet
-* [V Cold Wallet](https://github.com/virtualeconomy/v-cold-android)
+* Source Code: [V Cold Wallet](https://github.com/virtualeconomy/v-cold-android)
 * [[How to Use V Cold Wallet (English)]]
 * [[如何使用V冷钱包 (中文)]]
 ## V Walk Wallet (Developed by Walkbank)
@@ -36,4 +36,4 @@
 * [[Exchange Integration FAQ]]
 
 ## Other Tools
-* [Wallet Generator (Scala)](https://github.com/virtualeconomy/vsys-wallet-generator)
+* Source Code: [Wallet Generator (Scala)](https://github.com/virtualeconomy/vsys-wallet-generator)
