@@ -33,7 +33,7 @@
 * Source Code: [V Cold Wallet](https://github.com/virtualeconomy/v-cold-android)
 * [[How to Use V Cold Wallet (English)]]
 * [[如何使用V冷钱包 (中文)]]
-## V Walk Wallet (Developed by Walkbank)
+## V Walk Wallet (Co-Dev with Community Team Walk Wallet)
 * [[V Coin Walk Wallet Instructions (English)]]
 * [[V幣Walk數字貨幣錢包簡介 (中文)]]
 
