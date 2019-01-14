@@ -5,7 +5,7 @@ To store your V Coins, the safest way is to use the official wallet developed by
 
 The V Coin Walk Wallet is co-developed by V SYSTEMS team and Community Developer Walk Bank team. The V Coin Walk Wallet will store the public and private keys encrypted for users. They include both hot and cold wallets, and offer a full-suite of cryptocurrency storage solution.
 
-In the V Coin Walk Wallets, users can use their own V Coins to participate in supernode minting, and earn coin rewards through the Supernode Proof-of-Stake mechanism, similar to coin mining. To learn more about supernode minting, visit http://www.v.systems/supernode.html .
+In the V Coin Walk Wallets, users can use their own V Coins to participate in supernode minting, and earn coin rewards through the Supernode Proof-of-Stake mechanism, similar to coin mining. To learn more about supernode minting, visit https://www.v.systems/supernode.html .
 
 ## V Coin Hot Wallet and Cold Wallet
 V Coin Walk Wallets are divided into hot wallet and cold wallet. As a quick breakdown, hot wallet refers to the real-time network wallet, which allows easy and quick transaction. Cold wallets, on another hand, are designed for maintaining the complete safety of V Coins and are therefore disconnected from the network. They are only opened when signatures are granted.
@@ -22,11 +22,11 @@ V SYSTEMS operates web, iOS, and Android V Coin hot wallet and cold wallet. Besi
 
 Web hot wallet: browserwallet.v.systems
 
-For all wallets that support V Coins, visit http://www.v.systems/wallet.html .
+For all wallets that support V Coins, visit https://www.v.systems/wallet.html .
 
 ## V Coins Walk Wallet User Guide
 
-The first step is to install and/or open the V Coin Walk Wallet. Please be sure to download/open from V SYSTEMS’s [official website](http://www.v.systems).
+The first step is to install and/or open the V Coin Walk Wallet. Please be sure to download/open from V SYSTEMS’s [official website](https://www.v.systems).
 
 Next, create your wallet and make sure to write down the mnemonics on paper. Presenting the mnemonics is the only way to retrieve the wallet.
 
@@ -34,13 +34,13 @@ Once everything is set, you can now use the hot wallet to perform small transact
 
 ## Different Ways to Get V Coins
 
-The first way to get V Coins is to go to cryptocurrency exchanges and buy through the platforms. The list of exchanges with V Coins can be found at http://www.v.systems/start.html .
+The first way to get V Coins is to go to cryptocurrency exchanges and buy through the platforms. The list of exchanges with V Coins can be found at https://www.v.systems/start.html .
 
-Another way is to join the bounty programs for V SYSTEMS’s community fans. For more details of V SYSTEMS’s community, visit http://www.v.systems/community.html .
+Another way is to join the bounty programs for V SYSTEMS’s community fans. For more details of V SYSTEMS’s community, visit https://www.v.systems/community.html .
 
 Apart from the above, V SYSTEMS blockchain itself brings an effective way of earning V Coins. Based on Sunny King’s innovate Supernode Proof-of-Stake mechanism, users can participate in supernode minting and earn V Coins as rewards. To take part in supernode minting or learn more about the mechanism, visit www.v.systems/supernode.html.
 
 ## About V Coins
 V Coins are the cryptocurrency on V SYSTEMS blockchain. Following the V SYSTEMS mainnet launch in September 2018, V Coins will be used to pay for transaction fees, supernode functions, coin leasing and minting. V Coins will also be used to access applications built on the V SYSTEMS network such as smart contracts and DApps, and to pay for resource usage for projects built on V SYSTEMS’s decentralized database cloud.
 
-To learn more about V Coins and the coin flow, visit http://www.v.systems/pdf/coinflow.pdf .
+To learn more about V Coins and the coin flow, visit https://www.v.systems/pdf/coinflow.pdf .
