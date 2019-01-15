@@ -161,7 +161,7 @@ vsys {
 }
 ```
 #### Some key points of configuration
-* The **directory** should be set to your own path.
+* The **directory** should be set to your own path. We suggest you mount a large disk and set the directory to this disk.
 
 * It is better to choose more than 3 peers to fill the **known-peers** field. You could check known-peers via V explorer. Some known-peers for current reference:
 
