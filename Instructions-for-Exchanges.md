@@ -102,7 +102,7 @@ $ cd ../vsys-node
 
 If you do not want to compile souce code, you could download the lastest JAR from https://github.com/virtualeconomy/v-systems/releases as well.
 
-Choose **vsys-all-[version].jar** and save to your own path as you want.
+Choose **v-systems-[version].jar** and save to your own path as you want.
 
 ### Step 2: Configuration
 
