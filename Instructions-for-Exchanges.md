@@ -121,7 +121,8 @@ vsys {
     black-list-residence-time = 30s
     peers-broadcast-interval = 5s
     connection-timeout = 30s
-    # Network address
+    # Network address to bind to
+    bind-address = "0.0.0.0"
     # Node name to send during handshake. Comment this string out to set random node name.
     # node-name = "My MAINNET node"
   }
@@ -151,6 +152,8 @@ vsys {
   rest-api {
     # Enable/disable node's REST API
     enable = yes
+    # Network address to bind to
+    bind-address = "0.0.0.0"
     # Hash of API key string
     api-key-hash = "Fo8fR7J1gB3k2WoaE6gYKMwgWfoh9EtZtXAMBxYYCJWG"
   }
