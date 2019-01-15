@@ -174,7 +174,7 @@ vsys {
 * For security reason, it is better to set you own **api-key-hash**. You could check the hash by this command
 
 	```
-	curl -X POST -d '<input your api key>' 'https://wallettestnet.vee.tech/api/utils/hash/secure'
+	curl -X POST -d '<input your api key>' 'https://test.v.systems/api/utils/hash/secure'
 	```
 
 * Finnaly, we save the file, for example name it as "vsys.conf".
