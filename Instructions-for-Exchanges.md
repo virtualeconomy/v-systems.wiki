@@ -93,7 +93,7 @@ The compiled JAR file will be located at **target/vsys-all-[version].jar**. Copy
 
 ```shell
 $ mkdir ../vsys-node
-$ cp target/vsys-all-*.jar ../vsys-node/
+$ cp target/vsys-all-*.jar ../vsys-node/v-systems.jar
 $ cd ../vsys-node
 ```
 
@@ -186,7 +186,7 @@ vsys {
 
 ```shell
 $ screen -S vsys-node
-$ sudo java -jar vsys*.jar vsys.conf
+$ sudo java -jar v-systems*.jar vsys.conf
 ```
 
 Detach your screen by `Ctrl + A + D` .
