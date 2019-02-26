@@ -1,5 +1,5 @@
 # Introduction
-In V Systems, only supernodes have the right to minting blocks and getting VVV rewards. In this wiki we will give you details on deploying a supernode. Additionally, a few recommendations are provided to increase security of the blockchain and the safety of your coins. We assume you have read [[How to install V Systems testnet Node]] and [[V Systems Testnet Node Configuration File]]. You are recommended to deploy a supernode on testnet first.
+In V Systems, only supernodes have the right to minting blocks and getting VSYS rewards. In this wiki we will give you details on deploying a supernode. Additionally, a few recommendations are provided to increase security of the blockchain and the safety of your coins. We assume you have read [[How to install V Systems testnet Node]] and [[V Systems Testnet Node Configuration File]]. You are recommended to deploy a supernode on testnet first.
 # Prerequisites
 * A V wallet (`wallet.dat` file： [wallet generator](https://github.com/virtualeconomy/vsys-wallet-generator))
 * 50k VSYS + 1 million _`effective`_ balance (regular balance + leased in - leased out)
