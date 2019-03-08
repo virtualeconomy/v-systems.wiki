@@ -42,23 +42,23 @@ Now it's time to check your vsys config!
 Upstart users can start the node with 
 
 ```
-sudo service vsys-testnet start 
+sudo service vsys start 
 ```
 and enable autoload on start with 
 
 ```
-sudo update-rc.d vsys-testnet defaults
+sudo update-rc.d vsys defaults
 ```
 You can find vsys app logs in /var/log/upstart/ folder like that 
 
 ```
-tail -f /var/log/upstart/vsys-testnet.log
+tail -f /var/log/upstart/vsys.log
 ```
 
-Default vsys directory (for wallet, blockchain and other node files) is `/var/lib/vsys-testnet/.vsys/`. If you want to change vsys directory, you should change **directory** in `/etc/vsys-testnet/vsys.conf`.
+Default vsys directory (for wallet, blockchain and other node files) is `/var/lib/vsys/.vsys/`. If you want to change vsys directory, you should change **directory** in `/etc/vsys/vsys.conf`.
 
 ```
-sudo vi /etc/vsys-testnet/vsys.conf
+sudo vi /etc/vsys/vsys.conf
 ```
 ```
 vsys {
@@ -76,18 +76,18 @@ Just download latest vsys deb and install it with
 sudo dpkg -i vsys*.deb
 ```
 
-Now it's time to check your vsys config! It's embedded into the deb package and unpacked to /usr/share/vsys-testnet/conf/vsys.conf and symlinked to /etc/vsys-testnet/vsys.conf. Please read [[V Systems Testnet Node Configuration File]] and edit vsys config with caution.
+Now it's time to check your vsys config! It's embedded into the deb package and unpacked to /usr/share/vsys/conf/vsys.conf and symlinked to /etc/vsys/vsys.conf. Please read [[V Systems Testnet Node Configuration File]] and edit vsys config with caution.
 
 Systemd users can start the node with 
 
 ```
-sudo systemctl start vsys-testnet.service 
+sudo systemctl start vsys.service 
 ```
  
  and enable autoload on start with 
  
 ```
-sudo systemctl enable vsys-testnet.service
+sudo systemctl enable vsys.service
 ```
 
 Systemd users can find vsys app logs in journald storage like that 
@@ -97,10 +97,10 @@ journalctl -u vsys.service -f
 ```
 You can read about journald tips here.
 
-Default vsys directory (for wallet, blockchain and other node files) is /var/lib/vsys-testnet/.vsys/. If you want to change vsys directory, you should change **directory** in /etc/vsys-testnet/vsys.conf 
+Default vsys directory (for wallet, blockchain and other node files) is /var/lib/vsys/.vsys/. If you want to change vsys directory, you should change **directory** in /etc/vsys/vsys.conf 
 
 ```
-sudo vi /etc/vsys-testnet/vsys.conf
+sudo vi /etc/vsys/vsys.conf
 ```
 ```
 vsys {
