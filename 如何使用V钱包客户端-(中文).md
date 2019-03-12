@@ -1,6 +1,8 @@
 # 如何使用V钱包客户端
+[[How to use V Wallet (English)]]
 
 使用V钱包: [http://wallet.v.systems](http://wallet.v.systems)
+
 Youtube上的演示视频 https://www.youtube.com/watch?v=8-6cHHKwcJs&t=135s
 
 ## 1.简介
