@@ -7,7 +7,7 @@ The purpose of this document is to describe how to interface your exchange with 
 
 ## Hardware
 
-In current stage, the standard hardware requirement is VPS with 2 CPU, 16GB of RAM and 1TB HHD.
+In current stage, the standard hardware requirement is VPS with 2 CPU, 16GB of RAM and 512GB HDD.
 
 The recommend requirement is Amazon Web Services (AWS) i3 large.
 
