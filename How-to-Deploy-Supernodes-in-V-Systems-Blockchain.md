@@ -201,7 +201,7 @@ $ screen -x vsys-node
 
 # Raise Stake to Increase MAB
 
-Once the node startup, you can check your node status via API (You can open browser and input url `http://<node ip>:9922` to see all APIs).
+Once the node startup, you can check your node status via API (You can open browser and input url `http://<node ip>:9922` to see all APIs). All the Supernode information is list in https://vsysrate.com . To become a Supernode, you also need to submit [this form](https://goo.gl/forms/CVFsD4RpcaGreZtE2) to declare your Supernode name, logo, etc. 
 
 ### Step 1: Check node wallet address
 
