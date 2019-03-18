@@ -3,13 +3,17 @@ In V Systems, only supernodes have the right to minting blocks and getting V coi
 
 # Preparation
 
-## Hardware
+## Submit Form
+
+All the Supernode information is list in https://vsysrate.com . To become a Supernode, you need to submit [this form](https://goo.gl/forms/CVFsD4RpcaGreZtE2) to declare your Supernode name, logo, etc. 
+
+## Supernode Hardware
 
 In current stage, the standard hardware requirement is VPS with 2 CPU, 16GB of RAM and 512GB HDD.
 
 The recommend requirement is Amazon Web Services (AWS) i3 large.
 
-## Software
+## Supernode Software
 
 ### Operating System
 
@@ -201,7 +205,7 @@ $ screen -x vsys-node
 
 # Raise Stake to Increase MAB
 
-Once the node startup, you can check your node status via API (You can open browser and input url `http://<node ip>:9922` to see all APIs). All the Supernode information is list in https://vsysrate.com . To become a Supernode, you also need to submit [this form](https://goo.gl/forms/CVFsD4RpcaGreZtE2) to declare your Supernode name, logo, etc. 
+Once the node startup, you can check your node status via API (You can open browser and input url `http://<node ip>:9922` to see all APIs).
 
 ### Step 1: Check node wallet address
 
