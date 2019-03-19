@@ -24,6 +24,7 @@
 * [[V Systems Mainnet Node Configuration File]]
 ### Supernodes Deployment
 * [[How to Deploy Supernodes in V Systems Blockchain]]
+* [[如何在V Systems中部署超级节点]]
 
 
 ## V Web Wallet
