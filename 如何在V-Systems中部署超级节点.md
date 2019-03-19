@@ -114,7 +114,7 @@ $ cd ../vsys-node
 # V Systems node settings
 vsys {
   # Path Settings
-  directory = <block data folder path>
+  directory = <block & wallet data file path>
   # Application logging level. Could be DEBUG | INFO | WARN | ERROR. Default value is INFO.
   logging-level = INFO
   # P2P Network settings
