@@ -5,7 +5,7 @@ In V Systems, only supernodes have the right to minting blocks and getting V coi
 
 ## Submit Form
 
-All the Supernode information is list in https://vsysrate.com . To become a Supernode, you need to submit [this form](https://goo.gl/forms/CVFsD4RpcaGreZtE2) to declare your Supernode name, logo, etc. 
+All the Supernode information is list in https://vsysrate.com . To become a Supernode, you need to submit this [application form](https://goo.gl/forms/CVFsD4RpcaGreZtE2) to declare your Supernode name, logo, etc. 
 
 ## Supernode Hardware
 
@@ -359,7 +359,7 @@ For security reason, we suggest the supernode modify firewall rule and **not ope
 
 ### Supernode Maintains
 
-After Contend, you should also startup a backup server. The config of backup server is the same as supernode but wallet data file is different (wallet data file is located at `<block & wallet data file path>/wallet/wallet.dat`). Keep backup server sync the blocks. When you want to switch the server, just switch wallet data file and restart node.
+After Contend, you should also startup a backup server so that when your supernode server is down, you can switch to backup server as soon as possible. The config of backup server is the same as supernode but wallet data file is different (wallet data file is located at `<block & wallet data file path>/wallet/wallet.dat`). Keep backup server sync the blocks. When you want to switch the server, just switch wallet data file and restart node.
 
 ### Pay Interest to Leaser
 
