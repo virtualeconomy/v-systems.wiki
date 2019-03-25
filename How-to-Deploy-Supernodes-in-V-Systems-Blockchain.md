@@ -9,9 +9,11 @@ All the Supernode information is list in https://vsysrate.com . To become a Supe
 
 ## Supernode Hardware
 
-In current stage, the standard hardware requirement is VPS with **2 CPU, 16GB of RAM and 512GB HDD**.
+In current stage, the system requirement is **a minimum 16GB of RAM, direct access to SSD and 10 Gbps network**.
 
-The recommend requirement is Amazon Web Services (AWS) i3 large.
+The comparable Amazon Web Services (AWS) EC2 instance is i3 large.
+
+It is strongly recommended each supernode maintains a standby node of similar spec.  
 
 ## Supernode Software
 
