@@ -5,11 +5,11 @@ In V Systems, only supernodes have the right to minting blocks and getting V coi
 
 ## Submit Form
 
-All the Supernode information is list in https://vsysrate.com . To become a Supernode, you need to submit this [application form](https://goo.gl/forms/CVFsD4RpcaGreZtE2) to declare your Supernode name, logo, etc. 
+All the Supernode information is list in https://vsysrate.com . To become a Supernode, you need to submit this [application form](https://goo.gl/forms/CVFsD4RpcaGreZtE2) to **declare** your Supernode name, logo, etc. 
 
 ## Supernode Hardware
 
-In current stage, the standard hardware requirement is VPS with 2 CPU, 16GB of RAM and 512GB HDD.
+In current stage, the standard hardware requirement is VPS with **2 CPU, 16GB of RAM and 512GB HDD**.
 
 The recommend requirement is Amazon Web Services (AWS) i3 large.
 
@@ -23,7 +23,7 @@ The recommended operating system is **Ubuntu 16.04 LTS** (or above).
 
 In this instruction, we'll take Ubuntu 16.04 for instance.
 
-### Service installation
+### Service Installation
 
 First of all, update the repository
 
@@ -55,7 +55,7 @@ $ sudo apt-get update
 $ sudo apt-get install sbt
 ```
 
-Install Unzip and Git if your machine do not have this tool.
+Install Unzip and Git if your machine does not have this tool.
 
 ```shell
 $ sudo apt-get install unzip
@@ -66,7 +66,7 @@ $ sudo apt-get install git-core
 
 ### Step 1: Prepare
 
-There is two ways to prepare to node program file. Choose the solution as you want.
+There are two ways to prepare to node program file. Choose the solution as you want.
 
 #### Download source code and Compile (Method 1)
 
@@ -238,7 +238,7 @@ Response:
 ]
 ```
 
-**Ask your supporter to lease to your node wallet address** and then the lease-in coins will increase your MAB, until 4 days that MAB reach the max.
+**Ask your supporters to lease to your node wallet address** and then the lease-in coins will increase your MAB, until 4 days that MAB reach the max.
 
 ### Step 2: Check balance
 
@@ -341,7 +341,7 @@ Note: If you get `Provided API key is not correct` error, please make sure you h
 
 ### Check Contend Result
 
-Once contend successfully and your node keeps running, check the balance of **reward-address** and you will get minting reward every minite.
+Once contend successfully and your node keeps running, check the balance of **reward-address** and you will get minting reward every minute.
 
 And you can check slot status via API as well. Use HTTP GET calling /consensus/slotInfo/{slotId}:
 
