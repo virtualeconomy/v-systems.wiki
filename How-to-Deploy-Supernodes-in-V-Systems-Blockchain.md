@@ -203,6 +203,21 @@ To inspect the screen
 $ screen -x vsys-node
 ```
 
+# The Conditions of Becoming Supernode
+
+Before introducing the conditions, we need declare some concept of balance first:
+
+* The `regular` balance is the coins you hold.
+* `available` balance = regular - leased out
+* `effective` balance = regular - leases out + leased in
+* The `Minting Average Balance` (MAB) is a new concept balance in SPoS. The MAB is related with `Coin Age`. When some coins are just transferred or leased to a new address, the MAB of these coins will be 0 and start to grow when new blocks are generated. The coin age will be full after 86400 blocks generated. That means, with current 15 supernodes generating block, your MAB will reach the max after about 4 days.
+
+**(Important)The conditions that contend successful are as the following:**
+
+* The ```available``` balance >= 50000 V Coins (transaction fee cost).
+* The ```effective``` balance >= 1 million V Coins after contend (Supernode minimum effective balance limit).
+* The ```mintingAverage``` balance > target supernode's MAB.
+
 # Raise Stake to Increase MAB
 
 Once the node startup, you can check your node status via API (You can open browser and input url `http://<node ip>:9922` to see all APIs).
@@ -223,7 +238,7 @@ Response:
 ]
 ```
 
-**Ask your supporter to lease to your node wallet address** and then the lease in coins will increase your `Minting Average Balance` (MAB). The MAB is related with `Coin Age`. When some coins are just transferred or leased to a new address, the MAB of these coins will be 0 and start to grow when new blocks are generated. The coin age will be full after 86400 blocks generated. That means, with current 15 supernodes generating block, your MAB will reach the max after about 4 days.
+**Ask your supporter to lease to your node wallet address** and then the lease-in coins will increase your MAB, until 4 days that MAB reach the max.
 
 ### Step 2: Check balance
 
@@ -247,12 +262,6 @@ Response:
 ```
 
 (100000000 = 1 V Coin)
-
-The conditions that contend successful are as the following:
-
-* The ```available``` balance >= 50000 V Coins (transaction fee cost).
-* The ```effective``` balance >= 1 million V Coins after contend (Supernode minimum effective balance limit).
-* The ```mintingAverage``` balance > target supernode's MAB.
 
 ### Step 3: Check MAB of target supernode
 
@@ -359,7 +368,7 @@ For security reason, we suggest the supernode modify firewall rule and **not ope
 
 ### Supernode Maintains
 
-After Contend, you should also startup a backup server so that when your supernode server is down, you can switch to backup server as soon as possible. The config of backup server is the same as supernode but wallet data file is different (wallet data file is located at `<block & wallet data file path>/wallet/wallet.dat`). Keep backup server sync the blocks. When you want to switch the server, just switch wallet data file and restart node.
+After Contend, you should also startup a backup server so that when your supernode server is down, you can switch to backup server as soon as possible. The config of backup server is the same as supernode but wallet data file is different (wallet data file is located at `<block & wallet data file path>/wallet/wallet.dat`). Keep backup server sync the blocks. When you want to switch the server, just switch wallet data file and restart node. We strongly suggest that the maintainer use software program to monitor the Supernode status. Once Supernode is down, switch wallet data file and restart node automatically. 
 
 ### Pay Interest to Leaser
 
