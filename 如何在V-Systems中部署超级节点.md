@@ -5,11 +5,11 @@
 
 ## 提交表格
 
-所有的超级节点信息可以在 https://vsysrate.com 里查到。想要成为超级节点，您需要提交这个[申请表](https://goo.gl/forms/CVFsD4RpcaGreZtE2) 声明您的超级节点名称，图标等等 
+所有的超级节点信息可以在 https://vsysrate.com 里查到。想要成为超级节点，您需要提交这个[申请表](https://goo.gl/forms/CVFsD4RpcaGreZtE2) **声明**您的超级节点名称，图标等等 
 
 ## 超级节点硬件要求
 
-目前阶段，标准硬件配置是2核CPU，16G内存，和512GB高速硬盘的独立主机。
+目前阶段，标准硬件配置是**2核CPU，16G内存，和512GB高速硬盘的独立主机**。
 
 推荐配置是i3 large型号的亚马逊云主机（AWS）
 
