@@ -370,7 +370,7 @@ For security reason, we suggest the supernode modify firewall rule and **not ope
 
 ### Supernode Maintains
 
-After Contend, you should also startup a backup server so that when your supernode server is down, you can switch to backup server as soon as possible. The config of backup server is the same as supernode but wallet data file is different (wallet data file is located at `<block & wallet data file path>/wallet/wallet.dat`). Keep backup server sync the blocks. When you want to switch the server, just switch wallet data file and restart node. We strongly suggest that the maintainer use software program to monitor the Supernode status. Once Supernode is down, switch wallet data file and restart node automatically. 
+After Contend, you should also startup a standby node so that when your supernode server is down, you can switch to standby node as soon as possible. The config of standby node is the same as supernode but wallet data file is different (wallet data file is located at `<block & wallet data file path>/wallet/wallet.dat`). Keep standby node sync the blocks. When you want to switch the server, just switch wallet data file and restart node. We strongly suggest that the maintainer use software program to monitor the Supernode status. Once Supernode is down, switch wallet data file and restart node automatically. 
 
 ### Pay Interest to Leaser
 
