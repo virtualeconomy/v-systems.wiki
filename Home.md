@@ -44,5 +44,8 @@
 * [[交易所对接指南(中文)]]
 * [[Exchange Integration FAQ]]
 
-## Other Tools
-* Source Code: [Wallet Generator (Scala)](https://github.com/virtualeconomy/vsys-wallet-generator)
+## Other Tools for keys and wallet generation
+
+* [wallet-generator](https://github.com/virtualeconomy/v-wallet-generator) (Scala)
+* [VSYS_HDkey_java](https://github.com/virtualeconomy/VSYS_HDkey_java) (Java)
+* [VSYS_HDkey_go](https://github.com/virtualeconomy/VSYS_HDkey_go) (Go)
