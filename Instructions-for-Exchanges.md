@@ -524,3 +524,9 @@ Some common id of transaction types:
 
 ## FAQ
 * [[Exchange Integration FAQ]]
+
+## Tools for keys and wallet generation
+
+* [wallet-generator](https://github.com/virtualeconomy/v-wallet-generator) (Scala)
+* [VSYS_HDkey_java](https://github.com/virtualeconomy/VSYS_HDkey_java) (Java)
+* [VSYS_HDkey_go](https://github.com/virtualeconomy/VSYS_HDkey_go) (Go)
