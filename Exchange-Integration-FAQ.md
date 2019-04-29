@@ -5,7 +5,7 @@
 
 ### 2. Any security issue should exchange pay attention?
 
-**Answer:** The **api-key-hash** in config should set to your own password, not using the default hash. And we suggest the exchange modify firewall rule and **not open 9922 in public** network, only for internal network using.
+**Answer:** The **api-key-hash** in config should set to your own password, not using the default hash. And we suggest the exchange modify firewall rule and **not open 9922 in public** network, only for internal network using (But to make communication among the nodes easy and smooth, please keep port 9921 and 9923 opening in public).
 
 # Swagger & cURL related question
 ### 1. When I called API, I got "Provided API key is not correct" error. How can I solve it?
