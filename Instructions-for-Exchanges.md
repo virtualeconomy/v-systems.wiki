@@ -591,6 +591,8 @@ Pass this JSON to full node. And full node broadcasts to network with API `/vsys
 
 ## Tools for keys and wallet generation
 
-* [Wallet Generator](https://github.com/virtualeconomy/v-wallet-generator) (Scala)
-* [VSYS HDkey](https://github.com/virtualeconomy/VSYS_HDkey_java) (Java)
-* [VSYS HDkey](https://github.com/virtualeconomy/VSYS_HDkey_go) (Go)
+(If using BIP44, please set coin_type=360)
+* [Wallet Generator](https://github.com/virtualeconomy/v-wallet-generator) (Scala version, similar to BIP39)
+* [VSYS HDkey](https://github.com/virtualeconomy/VSYS_HDkey_java) (Java version, similar to BIP32)
+* [VSYS HDkey](https://github.com/virtualeconomy/VSYS_HDkey_go) (Go version, similar to BIP32)
+* [pyvsystems](https://github.com/virtualeconomy/pyvsystems) SDK (Python version)
