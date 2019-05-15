@@ -116,7 +116,7 @@ Set your configuration file.
 # V Systems node settings
 vsys {
   # Path Settings
-  directory = <v systems data folder path>
+  directory = <system data & wallet data folder path>
   data-directory = <block data folder path>
   # Application logging level. Could be DEBUG | INFO | WARN | ERROR. Default value is INFO.
   logging-level = INFO
