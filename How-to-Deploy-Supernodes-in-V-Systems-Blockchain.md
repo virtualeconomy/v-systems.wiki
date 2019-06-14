@@ -377,7 +377,7 @@ After Contend, you should also startup a standby node, so that when your superno
 
 ### Pay Interest to Leaser
 
-The supporter who leased to your supernode increased your MAB. That makes your supernode harder to be contended. You can define your own rules to pay interest to your supporter. To check the active lease payment, you can use GET /transactions/activeLeaseList/{address} API.
+The supporter who leased to your supernode increased your MAB. That makes your supernode harder to be contended. You can define your own rules to pay interest to your supporter. To check the active lease payment, you can use GET /transactions/activeLeaseList/{address} API (Attention: Do not call this API on your supernode server.Because this API would use a lot of server resource and would make loss rate of block generation increased).
 
 
 ```shell
