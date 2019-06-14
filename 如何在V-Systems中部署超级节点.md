@@ -13,7 +13,7 @@
 
 与之相匹配的是i3 large型号的亚马逊云主机（AWS）。
 
-我们强烈建议每一台超级节点都对应配置一台同样型号的备份服务器。
+我们强烈建议每一台超级节点都对应配置一台同样型号的备用服务器。
 
 ## 超级节点软件要求
 
@@ -182,7 +182,7 @@ vsys {
 
 * **blockchain.type** 应该填 TESTNET 或 MAINNET.
 
-* **miner**中的**enable**是控制节点铸币的，主服务器请设为`yes`，备份服务器请保持`no`
+* **miner**中的**enable**是控制节点铸币的，主服务器请设为`yes`，备用服务器请保持`no`
 
 * 为确保铸币安全，我们建议**reward-address**配置填为您的冷钱包地址。您可以在这里下载V冷钱包 https://v.systems/wallet.html 或者通过这个程序生成您的冷钱包地址 [wallet generator](https://github.com/virtualeconomy/v-wallet-generator)
 
@@ -377,11 +377,11 @@ $ curl -X GET 'http://<node ip>:9922/consensus/slotInfo/<slot id>'
 
 ### 超级节点的维护
 
-竞选成为超级节点后，为保证铸币一直运行，您应该建立另一台服务器做为备份服务器，当主服务器发生故障的时候可以马上切换服务器恢复铸币。备份服务器和主服务器相互切换可以通过修改配置文件中miner的enable项，或者切换钱包文件（钱包文件的位置在 `<block & wallet data file path>/wallet/wallet.dat`）。备份服务器要保持运行，保持区块同步，需要切换的的时候，切换配置文件或者钱包文件然后重启节点程序即可。强烈建议写一个自动化监控切换程序，一旦发现reward address得不到收益或者超级节点高度不增加的时候，自动切换配置文件或者钱包文件并重启节点程序。
+竞选成为超级节点后，为保证铸币一直运行，您应该建立另一台服务器做为灾备服务器，当主服务器发生故障的时候可以马上切换服务器恢复铸币。备用服务器和主服务器相互切换可以通过修改配置文件中miner的enable项，或者切换钱包文件（钱包文件的位置在 `<block & wallet data file path>/wallet/wallet.dat`）。备用服务器要保持运行，保持区块同步，需要切换的的时候，切换配置文件或者钱包文件然后重启节点程序即可。强烈建议写一个自动化监控切换程序，一旦发现reward address得不到收益或者超级节点高度不增加的时候，自动切换配置文件或者钱包文件并重启节点程序。
 
 ### 定期分息
 
-您的超级节点支持者将币租赁给您将增加您的MAB值，增加了其他竞争者抢占您这个铸币槽（slot）的难度。为了让支持者持续的为您保持MAB，您可以制定自己的派息策略来回馈您的支持者。查看正在租赁的的交易信息可以通过GET /transactions/activeLeaseList/{address} 这个API来查询：
+您的超级节点支持者将币租赁给您将增加您的MAB值，增加了其他竞争者抢占您这个铸币槽（slot）的难度。为了让支持者持续的为您保持MAB，您可以制定自己的派息策略来回馈您的支持者。查看正在租赁的的交易信息可以通过GET /transactions/activeLeaseList/{address} 这个API来查询（注意，这个API比较消耗资源，不要在正在出块的主服务器上调用该API，否则会影响出块）：
 
 ```shell
 $ curl -X GET 'http://<node ip>:9922/transactions/activeLeaseList/<您的节点钱包地址>'
