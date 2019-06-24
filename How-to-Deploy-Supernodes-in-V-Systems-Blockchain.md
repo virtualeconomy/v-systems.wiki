@@ -17,6 +17,8 @@ It is strongly recommended each supernode maintains a standby node of similar sp
 
 The cost of AWS i3 large is $200 ~ $400 per month for 2 servers (supernode and standby node).
 
+Considering hard disk spend of smart contract and decentralized database in the feature, we estimate the server cost will be increased 10% every 2 years.
+
 ## Supernode Software
 
 ### Operating System
