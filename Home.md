@@ -46,8 +46,8 @@
 
 ## Other Tools for keys and wallet generation
 
-(If using BIP44, please set coin_type=360)
+If using BIP44, please set coin_type=360 ("44'/360'/[account]'/0/[address index]")
 * [Wallet Generator](https://github.com/virtualeconomy/v-wallet-generator) (Scala version, similar to BIP39)
-* [VSYS HDkey java](https://github.com/virtualeconomy/VSYS_HDkey_java) (Java version, similar to BIP32)
-* [VSYS HDkey go](https://github.com/virtualeconomy/VSYS_HDkey_go) (Go version, similar to BIP32)
+* [V HD Key](https://github.com/virtualeconomy/v-hdkey-java) (Java version, similar to BIP32)
+* [V HD Key](https://github.com/virtualeconomy/v-hdkey-go) (Go version, similar to BIP32)
 * [pyvsystems](https://github.com/virtualeconomy/pyvsystems) SDK (Python version)
