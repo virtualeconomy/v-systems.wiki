@@ -15,6 +15,8 @@ The comparable Amazon Web Services (AWS) EC2 instance is i3 large.
 
 It is strongly recommended each supernode maintains a standby node of similar spec.  
 
+Cost: $200 ~ $400 per month for 2 servers (supernode and standby node).
+
 ## Supernode Software
 
 ### Operating System
