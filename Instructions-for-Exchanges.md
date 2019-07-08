@@ -530,6 +530,42 @@ Some common id of transaction types:
 5 = Minting transaction
 ```
 
+#### Check transaction by ID
+
+Use HTTP GET to call /transactions/info/{id} API. For example,
+
+ ```shell
+$ curl -X GET 'http://<node ip>:9922/transactions/info/EhmLJA5H5LG8a69eQEpKtbPZf8KGMCSH5w4MPDMoaGR3'
+```
+
+Response:
+
+ ```
+{
+  "type": 2,
+  "id": "EhmLJA5H5LG8a69eQEpKtbPZf8KGMCSH5w4MPDMoaGR3",
+  "fee": 10000000,
+  "timestamp": 1562339456608000000,
+  "proofs": [
+    {
+      "proofType": "Curve25519",
+      "publicKey": "EaxkrqBySftSD7M9WJiBKxLPjugtjUqDCJK3Lf3aTq1E",
+      "signature": "4zxLLLpBmERW7zwTTyRamrQDgeQPSe2gwFwsUKoVtBvsPjz73n2fHFLBxAyYtJop3yrKs9LFiirNZ5VUDahD4ao7"
+    }
+  ],
+  "recipient": "AU83FKKzTYCue5ZQPweCzJ68dQE4HtdMv5U",
+  "feeScale": 100,
+  "amount": 50000000,
+  "attachment": "",
+  "status": "Success",
+  "feeCharged": 10000000,
+  "height": 5414065
+}
+```
+
+PS: If a transaction if packaged into a block from Unconfirmed transaction pool, this API will return the **height** of transaction. We can confirm a transaction if node block height is 31 blocks higher than the height  of transaction. 
+
+
 ### Cold Wallet Payment Signature
 
 To make sure asset is safty, the exchange collects coins from hot wallet and stores these coins in cold wallet. When user widthdraw coins, the exchange transfer out to user from cold wallet. To transfer out the coins from cold wallet, the key point is generating the payment signature. The steps can refer the `send_payment(...)` method of [account.py](https://github.com/virtualeconomy/pyvsystems/blob/master/account.py) in [pyvsystems](https://github.com/virtualeconomy/pyvsystems).
@@ -553,7 +589,7 @@ Translate these fields into bytes:
 
 ```
 type_id: 02
-timestamp: 15 7a 9d 02 ac 57 d4 00
+timestamp: 15 7a 9d 02 ac 57 d4 20
 amount: 00 00 00 00 3b 9a ca 00
 tx_fee: 00 00 00 00 00 98 96 80
 fee_scale: 00 64
@@ -566,7 +602,7 @@ attachment: 31 32 33
 And then combine togather:
 
 ```
-02 15 7a 9d 02 ac 57 d4 00 00 00 00 00 3b 9a ca 00 00 00 00 00 00 98 96 80 00 64 05 54 9c 6d f7 b3 76 77 1b 19 ff 3b db 58 d0 4b 49 99 91 66 3c 47 44 4e 42 5f 00 03 31 32 33
+02 15 7a 9d 02 ac 57 d4 20 00 00 00 00 3b 9a ca 00 00 00 00 00 00 98 96 80 00 64 05 54 9c 6d f7 b3 76 77 1b 19 ff 3b db 58 d0 4b 49 99 91 66 3c 47 44 4e 42 5f 00 03 31 32 33
 ```
 
 Finally, we used ed25519 of [curve25519 library](https://github.com/tgalal/python-axolotl-curve25519) to signature. 
