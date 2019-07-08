@@ -208,15 +208,21 @@ Security warning: Every full node provides RESTful API for interaction with chai
 You could use the following method to call APIs.
 
 
-### Use Python SDK (Method 1)
+### Method 1: Use SDK integration
 
-If you use python to do integration, we strongly suggest you use [pyvsystems](https://github.com/virtualeconomy/pyvsystems) project. The pyvsystems specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).
+We strongly suggest you use SDK to do integration. Currently, we provide the following version of SDK:
 
-### Use Swagger (Method 2)
+Python version SDK [pyvsystems](https://github.com/virtualeconomy/pyvsystems). The pyvsystems specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).
+
+JavaScript version SDK [js-v-sdk](https://github.com/virtualeconomy/js-v-min-sdk)
+
+Java version SDK (coming soon)
+
+C# version SDK  (coming soon)
+
+### Method 2: Use cURL to call API
 
 You could open ```http://<full node ip>:9922``` in browser to find all APIs you can use.
-
-### Use cURL (Method 3)
 
 #### Step 1: Prepare
 
