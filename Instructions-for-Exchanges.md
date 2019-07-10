@@ -216,9 +216,11 @@ Python version SDK [pyvsystems](https://github.com/virtualeconomy/pyvsystems). T
 
 JavaScript version SDK [js-v-sdk](https://github.com/virtualeconomy/js-v-min-sdk)
 
-Java version SDK (coming soon)
+Java version SDK [java-v-sdk](https://github.com/virtualeconomy/java-v-sdk)
 
 C# version SDK  (coming soon)
+
+Golang version SDK [go-v-sdk](https://github.com/virtualeconomy/go-v-sdk)
 
 ### Method 2: Use cURL to call API
 
