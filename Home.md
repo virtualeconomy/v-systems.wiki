@@ -44,6 +44,16 @@
 * [[交易所对接指南(中文)]]
 * [[Exchange Integration FAQ]]
 
+## Software Development Kit
+
+* [Python version SDK](https://github.com/virtualeconomy/pyvsystems). The pyvsystems specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).
+
+* [JavaScript version SDK](https://github.com/virtualeconomy/js-v-min-sdk)
+
+* [Java version SDK](https://github.com/virtualeconomy/java-v-sdk)
+
+* [Golang version SDK](https://github.com/virtualeconomy/go-v-sdk)
+
 ## Other Tools for keys and wallet generation
 
 If using BIP44, please set coin_type=360 ("44'/360'/[account]'/0/[address index]")
