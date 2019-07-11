@@ -46,7 +46,7 @@
 
 ## Software Development Kit
 
-* [Python version SDK](https://github.com/virtualeconomy/pyvsystems). The pyvsystems specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).
+* [Python version SDK](https://github.com/virtualeconomy/pyvsystems). (The specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).)
 
 * [JavaScript version SDK](https://github.com/virtualeconomy/js-v-min-sdk)
 
@@ -60,4 +60,3 @@ If using BIP44, please set coin_type=360 ("44'/360'/[account]'/0/[address index]
 * [Wallet Generator](https://github.com/virtualeconomy/v-wallet-generator) (Scala version, similar to BIP39)
 * [V HD Key](https://github.com/virtualeconomy/v-hdkey-java) (Java version, similar to BIP32)
 * [V HD Key](https://github.com/virtualeconomy/v-hdkey-go) (Go version, similar to BIP32)
-* [pyvsystems](https://github.com/virtualeconomy/pyvsystems) SDK (Python version)
