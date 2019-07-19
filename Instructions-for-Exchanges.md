@@ -218,7 +218,7 @@ JavaScript version SDK [js-v-sdk](https://github.com/virtualeconomy/js-v-min-sdk
 
 Java version SDK [java-v-sdk](https://github.com/virtualeconomy/java-v-sdk)
 
-C# version SDK  (coming soon)
+C# version SDK  [cs-v-sdk](https://github.com/virtualeconomy/cs-v-sdk)
 
 Golang version SDK [go-v-sdk](https://github.com/virtualeconomy/go-v-sdk)
 
