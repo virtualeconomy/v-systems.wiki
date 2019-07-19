@@ -52,6 +52,8 @@
 
 * [Java version SDK](https://github.com/virtualeconomy/java-v-sdk)
 
+* [C# version SDK](https://github.com/virtualeconomy/cs-v-sdk)
+
 * [Golang version SDK](https://github.com/virtualeconomy/go-v-sdk)
 
 ## Other Tools for keys and wallet generation
