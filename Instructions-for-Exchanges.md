@@ -167,13 +167,13 @@ vsys {
 #### Some key points of configuration
 * The **directory** and **data-directory** should be set to your own path. For **data-directory**, we suggest you mount a large disk and set the directory to this disk.
 
-* It is better to choose more than 3 peers to fill the **known-peers** field. You could check known-peers via V explorer. Some known-peers for current reference:
+* It is better to choose more than 3 peers to fill the **known-peers** field. You could check known-peers via default config file ([Testnet Config](https://github.com/virtualeconomy/v-systems/blob/master/vsys-testnet.conf), [Mainnet Config](https://github.com/virtualeconomy/v-systems/blob/master/vsys-mainnet.conf)). Some known-peers for current reference:
 
 	```
 	# For TestNet
-	known-peers = ["18.179.34.202:9923", "13.250.53.12:9923", "18.188.219.229:9923"]
+	known-peers = ["54.193.47.112:9923","13.57.25.133:9923","18.218.106.1:9923","3.17.78.253:9923","34.222.191.174:9923"]
 	# For MainNet (contact us to get more known peers)
-	known-peers = ["13.55.174.115:9921","52.30.23.41:9921","13.113.98.91:9921","3.121.94.10:9921", "54.147.255.148:9921"]
+	known-peers = ["13.55.174.115:9921","52.30.23.41:9921","13.113.98.91:9921","3.121.94.10:9921"]
 	```
 
 * The **blockchain.type** should be filled with TESTNET or MAINNET.
