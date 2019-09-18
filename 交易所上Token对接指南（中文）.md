@@ -1,5 +1,3 @@
-# 交易所上Token对接指南（中文）
-
 这篇文档主要描述了交易所如何上基于VSYS智能合约Euclid发行的Token，完成对Token的充提。
 
 ## 基于Euclid发行的Token的简介及特点
