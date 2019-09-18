@@ -1,8 +1,6 @@
-#Instructions of Listing Token for Exchanges
-
 The purpose of this document is to describe how to list VSYS smart contract (Euclid) based Token for Exchanges, including deposit and withdraw token.
 
-##Euclid based Token Introduction
+## Euclid based Token Introduction
 
 All of contract functions in Euclid consists of sealed operation code. Currnetly, there is two kinds of token contract is available on blockchain. The contract functions are as the following:
 
