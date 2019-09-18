@@ -41,7 +41,7 @@
 
 ## Exchanges Related Documents
 * [Instructions of Listing VSYS for Exchanges](https://github.com/virtualeconomy/v-systems/wiki/Instructions-for-Exchanges)
-* [[交易所上币对接指南(中文)]](https://github.com/virtualeconomy/v-systems/wiki/%E4%BA%A4%E6%98%93%E6%89%80%E5%AF%B9%E6%8E%A5%E6%8C%87%E5%8D%97%28%E4%B8%AD%E6%96%87%29)
+* [交易所上币对接指南(中文)](https://github.com/virtualeconomy/v-systems/wiki/%E4%BA%A4%E6%98%93%E6%89%80%E5%AF%B9%E6%8E%A5%E6%8C%87%E5%8D%97%28%E4%B8%AD%E6%96%87%29)
 * [[Instructions of Listing Token for Exchanges]]
 * [[交易所上Token对接指南（中文）]]
 * [[Exchange Integration FAQ]]
