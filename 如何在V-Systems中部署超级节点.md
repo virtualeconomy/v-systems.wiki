@@ -347,7 +347,7 @@ my_node.contend(<target slot id>)
 }
 ```
 
-注意：如果您发送请求后得到的是`Provided API key is not correct`错误，请确保您在Swagger客户端右上方的输入框输入了正确的**api_key**。同时您的节点的配置文件里**api-key-hash**项填写了正确的哈希值。
+注意：如果您发送请求后得到的是`Provided API key is not correct`错误，请确保您在Swagger客户端右上方的输入框输入了正确的**api_key**并点击了**Explore**。同时您的节点的配置文件里**api-key-hash**项填写了正确的哈希值。
 
 ### 检查竞选结果
 
