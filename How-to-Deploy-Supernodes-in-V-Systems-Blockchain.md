@@ -346,7 +346,7 @@ Use POST /spos/contend to contend. The post json is as the following:
 }
 ```
 
-Note: If you get `Provided API key is not correct` error, please make sure you have filled correct **api_key** on top right of swagger client, and set the correct **api-key-hash** in your config file.
+Note: If you get `Provided API key is not correct` error, please make sure you have input correct **api_key** on top right of swagger client and clicked "Explore". And also set the correct **api-key-hash** in your config file.
 
 ### Check Contend Result
 
