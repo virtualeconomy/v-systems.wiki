@@ -284,7 +284,7 @@ If success, you will get response more or less like the following:
 
 #### Step 6: Check transaction record
 
-To simplify contract parse on chain, we also provide token transaction query node for exchange to check the token transaction history. Exchange can parse contract by itself as well. For parse instructions, please refer [here]
+To simplify contract parse on chain, we also provide token transaction query node for exchange to check the token transaction history. Exchange can parse contract by itself as well. For parse instructions, please refer [here](https://github.com/virtualeconomy/v-systems/wiki/Instructions-of-Listing-Token-for-Exchanges/b3a3fbcd7edb3249c9775170e1c280c9a057029e#step-5-check-transaction-record)
 
 ##### 1.Get Transaction History by Address
 
