@@ -290,7 +290,7 @@ ContractAccount = 6
 用 HTTP GET 调用 /token/transactions?tokenId={tokenId}&address={address}&limit={limit}&start={startIndex} API，其中`start`可不填，上一次查询最后会附带LastEvaluatedKey，用于填入下一次查询的`start`中以实现分页查询，例如，
 
 ```shell
-$ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transactions?tokenId={tokenId}&address=AUCJE7djDBbFrgeKRZ4UMREujAeqnD6L6Ph&limit=10
+$ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transactions?tokenId= TWZ11xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxhx1wSY&address=ARMMfCxxxxxxxxxxxxxxxxxxxxxxxiAZFSS&limit=10
 ```
 
 如果成功将返回类似结果:
@@ -337,7 +337,7 @@ $ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transactio
 用 HTTP GET 调用 /token/transactions?tokenId={tokenId}&startHeight={from}&endHeight={to}&limit={limit}&start={startIndex} API，例如，
 
 ```shell
-$ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transactions?tokenId=TWuETGL96GyQ7KjnTWRJwZiaPhgmvhp76vrNrPbDJ&limit=10&startHeight=6100000&endHeight=6100100'
+$ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transactions?tokenId= TWZ11xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxhx1wSY&limit=10&startHeight=6100000&endHeight=6100100'
 ```
 
 如果成功将返回类似结果:
@@ -385,7 +385,7 @@ $ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transactio
 用 HTTP GET 调用 /token/transaction/{transactionId} API，例如，
 
 ```shell
-$ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transaction/FZcxfa6oD9VumAseRnDx7bUWeMmbs8c4R9TreEhRwNh3'
+$ curl -X GET 'https://token-explorer-dev.vcloud.systems/api/v1/token/transaction/HNvRwxxxxxxxxxxxxxxxxxxxxxxxxxxxxxVU9N4o'
 ```
 
 如果成功将返回类似结果:
