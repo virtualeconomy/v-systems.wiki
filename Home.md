@@ -25,6 +25,9 @@
 ### Supernodes Deployment
 * [[How to Deploy Supernodes in V Systems Blockchain]]
 * [[如何在V Systems中部署超级节点]]
+### Node API Specification
+* [[Common API Specification]]
+* [[常用的API详细说明]]
 
 
 ## V Web Wallet
