@@ -6,9 +6,9 @@ The purpose of this document is to describe how to integrate the V Systems (VSYS
 
 ## Hardware
 
-In current stage, the standard hardware requirement is VPS with 2 CPU, 16GB of RAM and 512GB HDD.
+In current stage, the standard hardware requirement is VPS with 2 CPU, 8GB of RAM and 512GB HDD.
 
-The recommend requirement is Amazon Web Services (AWS) i3 large.
+The recommend requirement is Amazon Web Services (AWS) m5d large.
 
 ## Software
 
