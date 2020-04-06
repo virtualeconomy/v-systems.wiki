@@ -13,7 +13,7 @@ In current stage, the system requirement is **a minimum 16GB of RAM, direct acce
 
 The comparable Amazon Web Services (AWS) EC2 instance is i3 large.
 
-It is strongly recommended each supernode maintains a standby node of similar spec.  
+It is strongly recommended each supernode maintains a standby node of similar spec (used as full node).  
 
 The cost of AWS i3 large is $200 ~ $400 per month for 2 servers (supernode and standby node).
 
@@ -377,7 +377,18 @@ For security reason, we suggest the supernode modify firewall rule and **not ope
 
 ### Supernode Maintains
 
-After Contend, you should also startup a standby node, so that when your supernode server is down, you can switch to standby node as soon as possible. To switch the server, you can change the **enable** of **miner** in config file, or change wallet data file (wallet data file is located at `<block & wallet data file path>/wallet/wallet.dat`). Keep standby node sync the blocks. When you want to switch the server, just switch config or wallet data file and restart node. We strongly suggest that the maintainer use software program to monitor the Supernode status. Once Supernode is down, it can automatically switch config or wallet data file and restart node. 
+After Contend, you should also startup a standby node, so that when your supernode server is down, you can switch to standby node as soon as possible. To switch the server, you can change the `enable` of **miner** in config file. 
+```
+# V Systems node settings
+  ...
+  # Minter settings
+  miner {
+    enable = no  # <-- set "yes" for supernode and "no" for standby node
+    ...
+  }
+  ...
+```
+Keep standby node sync the blocks. When you want to switch the server, just switch config file and restart node. We strongly suggest that the maintainer use software program to monitor the Supernode status. Once Supernode is down, it can automatically switch config or wallet data file and restart node. 
 
 ### Pay Interest to Leaser
 
