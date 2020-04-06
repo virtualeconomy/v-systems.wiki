@@ -388,7 +388,7 @@ After Contend, you should also startup a standby node, so that when your superno
   }
   ...
 ```
-Keep standby node sync the blocks. When you want to switch the server, just switch config file and restart node. We strongly suggest that the maintainer use software program to monitor the Supernode status. Once Supernode is down, it can automatically switch config or wallet data file and restart node. 
+Keep standby node sync the blocks. When you want to switch the server, just switch config file and restart node. We strongly suggest that the maintainer use software program to monitor the Supernode status. Once Supernode is down, it can automatically switch config file and restart node. 
 
 ### Pay Interest to Leaser
 
