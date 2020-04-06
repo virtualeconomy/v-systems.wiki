@@ -13,7 +13,7 @@ In current stage, the system requirement is **a minimum 16GB of RAM, direct acce
 
 The comparable Amazon Web Services (AWS) EC2 instance is i3 large.
 
-It is strongly recommended each supernode maintains a standby node of similar spec (used as full node).  
+It is strongly recommended each supernode maintains a standby node of similar spec (usually used as full node. If supernode is down, the standby node can switch to supernode immediately).  
 
 The cost of AWS i3 large is $200 ~ $400 per month for 2 servers (supernode and standby node).
 
