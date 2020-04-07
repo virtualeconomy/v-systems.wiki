@@ -2,7 +2,7 @@ This page is for mainnet. To install testnet node, please go to [[How to install
 
 # Operating System
 
-v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere-- mac, centos, or other versions of Ubuntu, but we *support* Ubuntu 18.04.  It's the canonical distribution for v.systems.  
+v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere-- mac, centos, or other versions of Ubuntu, but we **support** Ubuntu 18.04.  
 
 
 # Install JRE 1.8
