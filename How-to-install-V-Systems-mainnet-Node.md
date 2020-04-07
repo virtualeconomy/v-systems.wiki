@@ -1,5 +1,10 @@
 This page is for mainnet. To install testnet node, please go to [[How to install V Systems testnet Node]] 
 
+# Operating System
+
+v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere-- mac, centos, or other versions of Ubuntu, but we *support* Ubuntu 18.04.  It's the canonical distribution for v.systems.  
+
+
 # Install JRE 1.8
 
 Ubuntu users can use the following commands to install JRE.
@@ -27,51 +32,9 @@ But if you get an error, then check your installation and try to find some bette
 
 Note. It's necessary to install Oracle JRE 8 with 64-bit version.
 
-# Installation from deb package
-There are two types of deb packages of vsys nodes: with upstart loader and system loader.
 
-## Installation from an Upstart deb package
-You should use the deb with Upstart if you have an operating system **Ubuntu < 15.04**.
+## Installation from deb package
 
-Just download or build latest vsys deb and install it with 
-
-```
-sudo dpkg -i vsys*.deb
-```
-Now it's time to check your vsys config! 
-
-Upstart users can start the node with 
-
-```
-sudo service vsys start 
-```
-and enable autoload on start with 
-
-```
-sudo update-rc.d vsys defaults
-```
-You can find vsys app logs in /var/log/upstart/ folder like that 
-
-```
-tail -f /var/log/upstart/vsys.log
-```
-
-Default vsys directory (for wallet, blockchain and other node files) is `/var/lib/vsys/.vsys/`. If you want to change vsys directory, you should change **directory** in `/etc/vsys/vsys.conf`.
-
-```
-sudo vi /etc/vsys/vsys.conf
-```
-```
-vsys {
-  directory = <set to your path>
-  logging-level = DEBUG
-  ...
-```
-
-## Installation from Systemd deb package
-You should use the deb with Systemd if you have an operating system **Ubuntu >= 15.04** or **latest Debian releases**.
-
-Just download latest vsys deb and install it with 
 
 ```
 sudo dpkg -i vsys*.deb
