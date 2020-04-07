@@ -36,7 +36,9 @@ Java(TM) SE Runtime Environment (build 1.8.0_241-b07)
 Java HotSpot(TM) 64-Bit Server VM (build 25.241-b07, mixed mode) 
 ```
 
-## Compile v.systems
+## Compile and install v.systems
+
+We're putting together a bash script, but if you just copy and paste all of this into your terminal, it will compile and install v.systems for you.  
 
 ```
 # GO HOME
