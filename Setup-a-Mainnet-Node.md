@@ -34,8 +34,29 @@ Java(TM) SE Runtime Environment (build 1.8.0_241-b07)
 Java HotSpot(TM) 64-Bit Server VM (build 25.241-b07, mixed mode) 
 ```
 
+# Compile v.systems
 
+```
+# GO HOME
+cd ~/
 
+# UPDATE YOUR MACHINE FOR SECURITY
+sudo apt update
+sudo apt upgrade
+
+# INSTALL SBT
+echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
+sudo apt-get update
+sudo apt-get install sbt
+
+# GET SOURCE CODE
+git clone https://github.com/virtualeconomy/v-systems
+
+# BUILD
+cd v-systems
+sbt packageAll
+```
 
 ## Installation from a freshly-compiled deb
 
@@ -76,19 +97,3 @@ vsys {
   ...
 ```
 
-# Installation for advanced users
-Download or build latest version of `vsys.jar` and required configuration file for mainnet to any folder, for example `/opt/vsys`.
-
-Check out the configuration file, it is very important!!! On this depends the safety of your wallet and money.
-
-Just open it via your favorite text editor, read the documentation of the configuration file.
-
-Then start console, navigate to the folder with the jar file with the command 
-```
-cd /opt/vsys
-```
-and start vsys node with command 
-```
-java -jar vsys.jar vsys-config.conf
-```
-Now you can write a script to run every node, which you like and use it! I hope it's worth it!
