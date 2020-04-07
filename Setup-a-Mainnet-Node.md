@@ -1,8 +1,10 @@
-# Operating System
+# v.systems Mainnet Node Setup
+
+## Operating System
 
 v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere-- mac, centos, or other versions of Ubuntu, but we **support** Ubuntu 18.04.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 18.04 on your server. 
 
-# Install Oracle JDK Version 8
+## Install Oracle JDK Version 8
 
 * On your desktop or laptop, visit the [Oracle Downloads Page](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html)
 * Login
@@ -34,7 +36,7 @@ Java(TM) SE Runtime Environment (build 1.8.0_241-b07)
 Java HotSpot(TM) 64-Bit Server VM (build 25.241-b07, mixed mode) 
 ```
 
-# Compile v.systems
+## Compile v.systems
 
 ```
 # GO HOME
@@ -56,36 +58,17 @@ git clone https://github.com/virtualeconomy/v-systems
 # BUILD
 cd v-systems
 sbt packageAll
+
+# INSTALL
+cd target
+sudo dpkg --ignore-depends=java8-runtime-headless -i vsys_0.2.2_all.deb
 ```
 
-## Installation from a freshly-compiled deb
+## Configuration
 
-```
-sudo dpkg -i vsys*.deb
-```
+Now it's time to check your vsys config! It's embedded into the deb package and unpacked to `/usr/share/vsys/conf/vsys.conf` and symlinked to `/etc/vsys/vsys.conf`. Please read [[V Systems Mainnet Node Configuration File]] and edit your vsys config with caution.
 
-Now it's time to check your vsys config! It's embedded into the deb package and unpacked to /usr/share/vsys/conf/vsys.conf and symlinked to /etc/vsys/vsys.conf. Please read [[V Systems Mainnet Node Configuration File]] and edit vsys config with caution.
-
-Systemd users can start the node with 
-
-```
-sudo systemctl start vsys.service 
-```
- 
- and enable autoload on start with 
- 
-```
-sudo systemctl enable vsys.service
-```
-
-Systemd users can find vsys app logs in journald storage like that 
-
-```
-journalctl -u vsys.service -f
-```
-You can read about journald tips here.
-
-Default vsys directory (for wallet, blockchain and other node files) is /var/lib/vsys/.vsys/. If you want to change vsys directory, you should change **directory** in /etc/vsys/vsys.conf 
+The default vsys directory (for wallet, blockchain and other node files) is `/var/lib/vsys/.vsys/`. If you want to change vsys directory, you should change **directory** in `/etc/vsys/vsys.conf` 
 
 ```
 sudo vi /etc/vsys/vsys.conf
@@ -95,5 +78,24 @@ vsys {
   directory = <set to your path>
   logging-level = DEBUG
   ...
+```
+
+## Start the node!
+Systemd users can start the node with 
+
+```
+sudo systemctl start vsys 
+```
+ 
+ and enable autoload on start with 
+ 
+```
+sudo systemctl enable vsys
+```
+
+You can find vsys app logs in journald:
+
+```
+journalctl -u vsys.service -f
 ```
 
