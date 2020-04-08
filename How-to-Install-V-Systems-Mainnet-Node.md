@@ -36,9 +36,9 @@ Java(TM) SE Runtime Environment (build 1.8.0_241-b07)
 Java HotSpot(TM) 64-Bit Server VM (build 25.241-b07, mixed mode) 
 ```
 
-## Compile and install v.systems
+## Install v.systems
 
-We're putting together a bash script, but if you just copy and paste all of this into your terminal, it will compile and install v.systems for you.  
+If you just copy and paste all of this into your terminal on a "fresh" install of ubuntu 18.04 Server, after installing Java as described above, it will install v.systems for you.  You can also follow along step by step if you'd like.  
 
 ```
 # GO HOME
@@ -48,22 +48,11 @@ cd ~/
 sudo apt update
 sudo apt upgrade
 
-# INSTALL SBT
-echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
-sudo apt-get update
-sudo apt-get install sbt
-
-# GET SOURCE CODE
-git clone https://github.com/virtualeconomy/v-systems
-
-# BUILD
-cd v-systems
-sbt packageAll
+# FETCH DEB PACKAGE
+wget https://github.com/virtualeconomy/v-systems/releases/download/v0.2.2/v_systems_0.2.2_mainnet.deb
 
 # INSTALL
-cd target
-sudo dpkg --ignore-depends=java8-runtime-headless -i vsys_0.2.2_all.deb
+sudo dpkg --ignore-depends=java8-runtime-headless -i v_systems_0.2.2_mainnet.deb
 ```
 
 ## Configuration
@@ -83,19 +72,18 @@ vsys {
 ```
 
 ## Start the node!
-Systemd users can start the node with 
 
-```
-sudo systemctl start vsys 
-```
- 
- and enable autoload on start with 
- 
+Enable the vsys service so it starts automatically when you start your computer:
 ```
 sudo systemctl enable vsys
 ```
 
-You can find vsys app logs in journald:
+start v.systems:
+```
+sudo systemctl start vsys 
+```
+ 
+You can find vsys logs in journald:
 
 ```
 journalctl -u vsys.service -f
