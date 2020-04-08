@@ -1,4 +1,4 @@
-# Instructions of Listing VSYS for Exchanges
+# VSYS nodes for Exchanges
 
 The purpose of this document is to describe how to integrate the V Systems (VSYS) blockchain into your exchange step-by-step.
 
