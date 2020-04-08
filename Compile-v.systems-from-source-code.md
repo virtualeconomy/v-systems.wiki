@@ -1,5 +1,3 @@
-# v.systems Mainnet Node Setup
-
 ## Operating System
 
 v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere, but we **support** Ubuntu 18.04.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 18.04 on your server. 
