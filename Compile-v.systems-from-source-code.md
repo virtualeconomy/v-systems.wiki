@@ -36,7 +36,7 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.241-b07, mixed mode)
 
 ## Compile and install v.systems
 
-We're putting together a bash script, but if you just copy and paste all of this into your terminal, it will compile and install v.systems for you.  
+Use these commands section by section to compile and install v.systems.
 
 ```
 # GO HOME
