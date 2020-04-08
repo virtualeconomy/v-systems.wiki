@@ -7,7 +7,7 @@ v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere, b
 * On your desktop or laptop, visit the [Oracle Downloads Page](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html)
 * Login
 * Download the Linux x64 tar.gz file to your laptop or desktop
-* Use scp to copy the file with a name like `jdk-8u241-linux-x64.tar.gz` to your server like: scp yourusername@youripaddress:/home/yourusername/
+* Use scp to copy the file with a name like `jdk-8u241-linux-x64.tar.gz` to your server like: `scp yourusername@youripaddress:/home/yourusername/`
 
 Once the file is copied to your server, we've made this into a bit of a copy/paste for you.  We give credit to Fosstechnix for their guide, which you can find [here](https://www.fosstechnix.com/install-oracle-java-8-on-ubuntu/) if you run into any issues.  
 
