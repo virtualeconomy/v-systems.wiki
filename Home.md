@@ -21,7 +21,7 @@
 ### Mainnet Installation and Configuration
 * [[How to Install V Systems Mainnet Node]]
 * [[V Systems Mainnet Node Configuration File]]
-### Supernodes Deployment
+### Supernode Deployment
 * [[How to Deploy Supernodes in V Systems Blockchain]]
 * [[如何在V Systems中部署超级节点]]
 ### Node API Specification
@@ -41,26 +41,26 @@
 * [[V Coin Walk Wallet Instructions (English)]]
 * [[V幣Walk數字貨幣錢包簡介 (中文)]]
 
-## Exchanges Related Documents
+## Exchange Related Documents
 * [Instructions of Listing VSYS for Exchanges](https://github.com/virtualeconomy/v-systems/wiki/Instructions-for-Exchanges)
 * [交易所上币对接指南(中文)](https://github.com/virtualeconomy/v-systems/wiki/%E4%BA%A4%E6%98%93%E6%89%80%E5%AF%B9%E6%8E%A5%E6%8C%87%E5%8D%97%28%E4%B8%AD%E6%96%87%29)
 * [[Instructions of Listing Token for Exchanges]]
 * [[交易所上Token对接指南（中文）]]
 * [[Exchange Integration FAQ]]
 
-## Software Development Kit
+## Software Development Kits
 
-* [Python version SDK](https://github.com/virtualeconomy/pyvsystems). (The specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).)
+* [Python SDK](https://github.com/virtualeconomy/pyvsystems). (The specification is [here](https://github.com/virtualeconomy/pyvsystems/wiki/PYVSYSTEMS-User-Guide-Specification-%28English%29).)
 
-* [JavaScript version SDK](https://github.com/virtualeconomy/js-v-sdk)
+* [JavaScript SDK](https://github.com/virtualeconomy/js-v-sdk)
 
-* [Java version SDK](https://github.com/virtualeconomy/java-v-sdk)
+* [Java SDK](https://github.com/virtualeconomy/java-v-sdk)
 
-* [C# version SDK](https://github.com/virtualeconomy/cs-v-sdk)
+* [C# SDK](https://github.com/virtualeconomy/cs-v-sdk)
 
-* [Golang version SDK](https://github.com/virtualeconomy/go-v-sdk)
+* [Go SDK](https://github.com/virtualeconomy/go-v-sdk)
 
-## Other Tools for keys and wallet generation
+## Tools for keys and wallet generation
 
 If using BIP44, please set coin_type=360 ("44'/360'/[account]'")
 * [Wallet Generator](https://github.com/virtualeconomy/v-wallet-generator) (Scala version, similar to BIP39)
