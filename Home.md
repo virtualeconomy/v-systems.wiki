@@ -3,12 +3,13 @@
 * [Supernode Proof of Stake (SPoS) White Paper](https://www.v.systems/pdf/sposwhitepaper.pdf)
 
 # Resources
-* [V Systems Official Website](http://www.v.systems)
-* [V Systems Online Testnet Wallet](https://test.v.systems)
-* [V Systems Online Mainnet Wallet](https://wallet.v.systems)
-* [Official Twitter](https://twitter.com/VSYSCoin)
-* [Official News](https://medium.com/@vsystems)
-* [Official Reddit](https://www.reddit.com/r/V_SYSTEMS)
+* [Website](http://www.v.systems)
+* [Mainnet Web Wallet](https://wallet.v.systems)
+* [Testnet Web Wallet](https://test.v.systems)
+* [Twitter](https://twitter.com/VSYSCoin)
+* [Medium](https://medium.com/@vsystems)
+* [Reddit](https://www.reddit.com/r/V_SYSTEMS)
+* [Forum](https://forum.v.systems)
 
 # V Systems (VSYS) Applications
 
