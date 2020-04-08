@@ -44,7 +44,7 @@ cd ~/
 
 # UPDATE YOUR MACHINE FOR SECURITY
 sudo apt update
-sudo apt upgrade
+sudo apt upgrade --yes
 
 # INSTALL SBT
 echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
