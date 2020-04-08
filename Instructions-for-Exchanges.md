@@ -12,7 +12,7 @@ General VPS:
 * 512GB HDD
 
 AWS:
-m5d large
+* m5d.large
 
 ## Software
 
