@@ -66,6 +66,9 @@ cd target
 sudo dpkg --ignore-depends=java8-runtime-headless -i vsys_0.2.2_all.deb
 ```
 
+**note**: If you're building testnet and want appropriate .deb files, you should replace `sbt packageALL` with `sbt -Dnetwork=testnet packageAll`.  The JAR file works for both testnet and mainnet if properly configured. 
+
+
 ## Configuration
 
 Now it's time to check your vsys config! It's embedded into the deb package and unpacked to `/usr/share/vsys/conf/vsys.conf` and symlinked to `/etc/vsys/vsys.conf`. Please read [[V Systems Mainnet Node Configuration File]] and edit your vsys config with caution.
@@ -100,3 +103,19 @@ You can find vsys app logs in journald:
 ```
 journalctl -u vsys.service -f
 ```
+
+## Running Tests
+
+Execute 
+
+`sbt test`
+
+**Note**
+
+If you prefer to work with _SBT_ in the interactive mode, open it with settings:
+```bash
+SBT_OPTS="${SBT_OPTS} -Xms512M -Xmx1536M -Xss1M -XX:+CMSClassUnloadingEnabled" sbt
+```
+
+to solve the `Metaspace error` problem.
+
