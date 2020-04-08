@@ -6,106 +6,22 @@ The purpose of this document is to describe how to integrate the V Systems (VSYS
 
 ## Hardware
 
-In current stage, the standard hardware requirement is VPS with 2 CPU, 8GB of RAM and 512GB HDD.
+General VPS: 
+* 2 CPU
+* 8GB of RAM 
+* 512GB HDD
 
-The recommend requirement is Amazon Web Services (AWS) m5d large.
+AWS:
+m5d large
 
 ## Software
 
-### Operating System
-
-All Java 1.8 and Python runnable operating system are supported (including Ubuntu, CentOS, MacOS, Windows etc.).
-
-The recommended operating system is **Ubuntu 16.04 LTS** (or above).
-
-In this instruction, we'll take Ubuntu 16.04 for instance.
-
-### Service installation
-
-First of all, update the repository
-
-```shell
-$ sudo apt-get update
-```
-
-Install Java in your machine
-
-```shell
-$ sudo apt-get install openjdk-8-jdk
-```
-
-Check Java version (remove the old version Java if needed).
-
-```shell
-$ java -version
-openjdk version "1.8.0_181"
-OpenJDK Runtime Environment (build 1.8.0_181-8u181-b13-0ubuntu0.16.04.1-b13)
-OpenJDK 64-Bit Server VM (build 25.181-b13, mixed mode)
-```
-
-Install Scala Build Tool (SBT) if you want to compile v systems node project
-
-```shell
-$ echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
-$ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
-$ sudo apt-get update
-$ sudo apt-get install sbt
-```
-
-Install Unzip and Git if your machine do not have this tool.
-
-```shell
-$ sudo apt-get install unzip
-$ sudo apt-get install git-core
-```
-
-## Start V Systems full node
-
-### Step 1: Prepare
-
-There is two ways to prepare to node program file. Choose the solution as you want.
-
-#### Download source code and Compile (Method 1)
-
-Download source code from GitHub.
-
-```shell
-$ git clone https://github.com/virtualeconomy/v-systems.git
-$ cd vsys
-```
-
-Then compile by SBT. If you want to compile TestNet V Systems node,
-
-```shell
-# Compile TestNet V Systems node
-$ sbt -Dnetwork=testnet packageAll
-```
-
-Or otherwise, if you want to compile MainNet V Systems node,
-
-```shell
-# Compile MainNet V Systems node
-$ sbt packageAll
-```
-
-The compiled JAR file will be located at **target/vsys-all-[version].jar**. Copy to your own path as you want. For example,
-
-```shell
-$ mkdir ../vsys-node
-$ cp target/vsys-all-*.jar ../vsys-node/v-systems.jar
-$ cd ../vsys-node
-```
+Install a v.systems full node according to the instructions [here](https://github.com/virtualeconomy/v-systems/wiki/How-to-Install-V-Systems-Mainnet-Node)
 
 
-#### Download compiled file (Method 2)
+### Configuration
 
-If you do not want to compile souce code, you could download the lastest JAR from https://github.com/virtualeconomy/v-systems/releases as well.
-
-Choose **v-systems-[version].jar** and save to your own path as you want.
-
-### Step 2: Configuration
-
-Set your configuration file.
+Set your configuration file, which you can find at `/etc/vsys/vsys.conf`.  You can edit it with nano or vi or vim or even emacs!
 
 ```
 # V Systems node settings
@@ -163,6 +79,7 @@ vsys {
   checkpoints.public-key = "A9MX22tXpNdTTx5wBf3CunZz299c1nnca6kH3MzL312L"
 }
 ```
+
 #### Some key points of configuration
 * The **directory** and **data-directory** should be set to your own path. For **data-directory**, we suggest you mount a large disk and set the directory to this disk.
 
@@ -183,22 +100,8 @@ vsys {
 	curl -X POST -d '<input your api key>' 'https://test.v.systems/api/utils/hash/secure'
 	```
 
-* Finnaly, we save the file, for example name it as "vsys.conf".
-
-### Step 3: Run
-
-```shell
-$ screen -S vsys-node
-$ sudo java -jar v-systems*.jar vsys.conf
-```
-
-Detach your screen by `Ctrl + A + D` .
-
-To inspect the screen
-
-```shell
-$ screen -x vsys-node
-```
+* When finished editing, a save the file!
+* To start the node with your chosen settings do a: `systemctl restart vsys`
 
 ## Full Node API/JSON-RPC Operation
 
