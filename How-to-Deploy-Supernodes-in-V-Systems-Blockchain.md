@@ -49,15 +49,6 @@ wget https://github.com/virtualeconomy/v-systems/releases/download/v0.2.2/v_syst
 sudo dpkg -i v_systems_0.2.2_mainnet.deb
 ```
 
-Set up a firewall on your node:
-
-```
-ufw allow 9921
-ufw allow ssh
-ufw enable
-```
-
-You may wish to use a different firewall configuration, and that's fine.
 
 ### Step 2: Configuration
 
