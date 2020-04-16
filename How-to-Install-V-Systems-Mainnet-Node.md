@@ -4,9 +4,9 @@
 
 v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere-- mac, centos, or other versions of Ubuntu, but we **support** Ubuntu 18.04.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 18.04 on your server. 
 
-## Install V Systems, step by step
+## Install V Systems
 
-Here's how to install
+On a freshly provisioned Ubuntu 18.04 machine, do the following:
 
 ```
 # GO HOME
