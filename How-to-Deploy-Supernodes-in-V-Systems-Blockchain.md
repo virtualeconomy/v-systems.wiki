@@ -1,5 +1,5 @@
 # Introduction
-In V Systems, only supernodes have the right to mint blocks and get VSYS coin rewards. This document explains in detail how to set up a supernode on Ubuntu 18.04. Additionally, a few recommendations are provided to increase security of the blockchain and the safety of your coins.
+In V Systems, only Supernodes have the right to mint blocks and earn VSYS coin rewards. This document explains in detail how to set up a Supernode on Ubuntu 18.04. Additionally, a few recommendations are provided to increase security of the blockchain and the safety of your coins.
 
 # Preparation
 
