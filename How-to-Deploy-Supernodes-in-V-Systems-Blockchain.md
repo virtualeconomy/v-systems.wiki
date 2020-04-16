@@ -23,18 +23,16 @@ Considering hard disk spend of smart contract and decentralized database in the 
 
 ### Operating System
 
-All Java 1.8 and Python runnable operating system are supported (including Ubuntu, CentOS, MacOS, Windows etc.).
+All Java 1.8 and Python runnable operating systems run V Systems. (including Ubuntu, CentOS, MacOS, Windows etc.).
 
-The recommended operating system is **Ubuntu 16.04 LTS** (or above).
-
-In this instruction, we'll take Ubuntu 16.04 for instance.
+We recommend and support Ubuntu 18.04, so this document assumes that you have provisioned a fresh machine with Ubuntu 18.04 on it.  
 
 ### Service Installation
 
-First of all, update the repository
+First of all, update the machine
 
 ```shell
-$ sudo apt-get update
+sudo apt-get update
 ```
 
 Install Java in your machine
