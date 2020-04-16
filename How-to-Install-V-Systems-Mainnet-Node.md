@@ -16,6 +16,9 @@ cd ~/
 sudo apt update
 sudo apt upgrade
 
+# INSTALL JAVA
+sudo apt install openjdk-8-jre-headless
+
 # FETCH DEB PACKAGE
 wget https://github.com/virtualeconomy/v-systems/releases/download/v0.2.2/v_systems_0.2.2_mainnet.deb
 
