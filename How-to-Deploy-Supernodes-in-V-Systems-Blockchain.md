@@ -137,20 +137,17 @@ vsys {
 
 ### Step 3: Run
 
+Start your node:
 ```shell
-$ screen -S vsys-node
-$ sudo java -jar v-systems*.jar vsys.conf
+systemctl start vsys
 ```
 
-Detach your screen by `Ctrl + A + D` .
-
-To inspect the screen
-
+Check Status:
 ```shell
-$ screen -x vsys-node
+systemctl status vsys
 ```
 
-# The Conditions of Becoming Supernode
+# Becoming a Supernode
 
 Before introducing the conditions, we need declare some concept of balance first:
 
