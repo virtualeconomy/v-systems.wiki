@@ -29,7 +29,7 @@ sbt packageAll
 
 # INSTALL
 cd target
-sudo dpkg --ignore-depends=java8-runtime-headless -i vsys_0.2.2_all.deb
+sudo dpkg -i vsys_0.2.2_all.deb
 ```
 
 **note**: If you're building testnet and want appropriate .deb files, you should replace `sbt packageALL` with `sbt -Dnetwork=testnet packageAll`.  The JAR file works for both testnet and mainnet if properly configured. 
