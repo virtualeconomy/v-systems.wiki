@@ -51,7 +51,7 @@ sudo dpkg -i v_systems_0.2.2_mainnet.deb
 
 ### Step 2: Configuration
 
-Set your configuration file.
+Set your configuration file, located at `/etc/vsys/vsys.conf`.
 
 ```
 # V Systems node settings
