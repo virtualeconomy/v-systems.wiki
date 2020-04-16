@@ -27,88 +27,27 @@ All Java 1.8 and Python runnable operating systems run V Systems. (including Ubu
 
 We recommend and support Ubuntu 18.04, so this document assumes that you have provisioned a fresh machine with Ubuntu 18.04 on it.  
 
-### Service Installation
+### Step 1: Install a V Systems Mainnet Node
 
-First of all, update the machine
+On a freshly provisioned Ubuntu 18.04 machine, do the following:
 
-```shell
-sudo apt-get update
 ```
+# GO HOME
+cd ~/
 
-Install Java in your machine
+# UPDATE YOUR MACHINE FOR SECURITY
+sudo apt update
+sudo apt upgrade
 
-```shell
-$ sudo apt-get install openjdk-8-jdk
+# INSTALL JAVA
+sudo apt install openjdk-8-jre-headless
+
+# FETCH DEB PACKAGE
+wget https://github.com/virtualeconomy/v-systems/releases/download/v0.2.2/v_systems_0.2.2_mainnet.deb
+
+# INSTALL
+sudo dpkg -i v_systems_0.2.2_mainnet.deb
 ```
-
-Check Java version (remove the old version Java if needed).
-
-```shell
-$ java -version
-openjdk version "1.8.0_181"
-OpenJDK Runtime Environment (build 1.8.0_181-8u181-b13-0ubuntu0.16.04.1-b13)
-OpenJDK 64-Bit Server VM (build 25.181-b13, mixed mode)
-```
-
-Install Scala Build Tool (SBT) if you want to compile v systems node project
-
-```shell
-$ echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
-$ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
-$ sudo apt-get update
-$ sudo apt-get install sbt
-```
-
-Install Unzip and Git if your machine does not have this tool.
-
-```shell
-$ sudo apt-get install unzip
-$ sudo apt-get install git-core
-```
-
-# Start V Systems full node
-
-### Step 1: Prepare
-
-There are two ways to prepare to node program file. Choose the solution as you want.
-
-#### Download source code and Compile (Method 1)
-
-Download source code from GitHub.
-
-```shell
-$ git clone https://github.com/virtualeconomy/v-systems.git
-$ cd vsys
-```
-
-Then compile by SBT. If you want to compile TestNet V Systems node,
-
-```shell
-# Compile TestNet V Systems node
-$ sbt -Dnetwork=testnet packageAll
-```
-
-Or otherwise, if you want to compile MainNet V Systems node,
-
-```shell
-# Compile MainNet V Systems node
-$ sbt packageAll
-```
-
-The compiled JAR file will be located at **target/vsys-all-[version].jar**. Copy to your own path as you want. For example,
-
-```shell
-$ mkdir ../vsys-node
-$ cp target/vsys-all-*.jar ../vsys-node/v-systems.jar
-$ cd ../vsys-node
-```
-
-
-#### Download compiled file (Method 2)
-
-If you do not want to compile souce code, you could download the lastest JAR from https://github.com/virtualeconomy/v-systems/releases as well.
-
-Choose **v-systems-[version].jar** and save to your own path as you want.
 
 ### Step 2: Configuration
 
