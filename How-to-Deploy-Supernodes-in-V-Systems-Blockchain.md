@@ -23,7 +23,7 @@ Considering hard disk spend of smart contract and decentralized database in the 
 
 ### Operating System
 
-All Java 1.8 and Python runnable operating systems run V Systems. (including Ubuntu, CentOS, MacOS, Windows etc.).
+All Java 1.8 and Python capable operating systems can run V Systems. (including Ubuntu, CentOS, MacOS, Windows etc.).
 
 We recommend and support Ubuntu 18.04, so this document assumes that you have provisioned a fresh machine with Ubuntu 18.04 on it.  
 
