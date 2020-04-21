@@ -1,5 +1,5 @@
 # Introduction
-Supernodes have the right to mint blocks and earn VSYS coin rewards. This document explains in detail how to set up a Supernode on Ubuntu 18.04. Additionally, a few recommendations are provided to increase security of the blockchain and the safety of your coins.
+Supernodes have the right to mint blocks and earn VSYSrewards. This document explains in detail how to set up a Supernode on Ubuntu 18.04. Additionally, a few recommendations are provided to increase security of the blockchain and the safety of your coins.
 
 # Preparation
 
