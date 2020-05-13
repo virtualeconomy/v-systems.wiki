@@ -1,31 +1,14 @@
 This page is for testnet.  Our latest testnet runs the Fermat release of our software.  This guide assumes that you're using a "fresh" ubuntu 18.04 Virtual Machine and also provides directions for setting up the VSYS testnet on a machine using the Java JAR executable.  Both binaries are available for download [here](https://github.com/virtualeconomy/v-systems/releases)
 
 
-# Install OpenJDK 1.8
-
-Ubuntu users can use the following commands to install JRE.
+### Install Testnet with the .deb installer
 
 ```
-sudo add-apt-repository -y ppa:webupd8team/java
-sudo apt-get update
-sudo apt-get -y install oracle-java8-installer
-```
-Now you can check your JRE installation. Run start console and execute command 
-```
-java -version
+apt install openjdk-8-jre
+wget https://github.com/virtualeconomy/v-systems/releases/download/v0.3.0/v_systems_0.3.0_testnet.deb
+dpkg -i v_systems_0.3.0_testnet.deb
 ```
 
-If you see
-
-```java version "1.8.0_74"
-Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
-Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
-```
-then it is good, you can move to the next step!
-
-But if you get an error, then check your installation and try to find some better tutorials in google.
-
-Note. It's necessary to install Oracle JRE 8 with 64-bit version.
 
 # Installation from deb package
 There are two types of deb packages of vsys nodes: with upstart loader and system loader.
