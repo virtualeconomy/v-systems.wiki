@@ -1,6 +1,7 @@
-This page is for testnet. To install mainnet node, please go to [[How to install V Systems mainnet Node]]
+This page is for testnet.  Our latest testnet runs the Fermat release of our software.  This guide assumes that you're using a "fresh" ubuntu 18.04 Virtual Machine and also provides directions for setting up the VSYS testnet on a machine using the Java JAR executable.  Both binaries are available for download here:
 
-# Install JRE 1.8
+
+# Install OpenJDK 1.8
 
 Ubuntu users can use the following commands to install JRE.
 
@@ -29,10 +30,7 @@ Note. It's necessary to install Oracle JRE 8 with 64-bit version.
 # Installation from deb package
 There are two types of deb packages of vsys nodes: with upstart loader and system loader.
 
-## Installation from an Upstart deb package
-You should use the deb with Upstart if you have an operating system **Ubuntu < 15.04**.
 
-Just download or build latest vsys deb and install it with 
 
 ```
 sudo dpkg -i vsys*.deb
