@@ -1,4 +1,4 @@
-This page is for testnet.  Our latest testnet runs the Fermat release of our software.  This guide assumes that you're using a "fresh" ubuntu 18.04 Virtual Machine and also provides directions for setting up the VSYS testnet on a machine using the Java JAR executable.  Both binaries are available for download here:
+This page is for testnet.  Our latest testnet runs the Fermat release of our software.  This guide assumes that you're using a "fresh" ubuntu 18.04 Virtual Machine and also provides directions for setting up the VSYS testnet on a machine using the Java JAR executable.  Both binaries are available for download [here](https://github.com/virtualeconomy/v-systems/releases)
 
 
 # Install OpenJDK 1.8
