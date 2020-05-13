@@ -7,7 +7,7 @@ This page is for testnet.  Our latest testnet runs the Fermat release of our sof
 apt install openjdk-8-jre
 wget https://github.com/virtualeconomy/v-systems/releases/download/v0.3.0/v_systems_0.3.0_testnet.deb
 dpkg -i v_systems_0.3.0_testnet.deb
-``
+```
 
 Now it's time to check your vsys config! It's embedded into the deb package and unpacked to /usr/share/vsys/conf/vsys.conf and symlinked to /etc/vsys/vsys.conf. Please read [[V Systems Testnet Node Configuration File]] and edit vsys config with caution.
 
