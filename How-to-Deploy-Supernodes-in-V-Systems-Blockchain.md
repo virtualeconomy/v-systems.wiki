@@ -310,7 +310,7 @@ If the `address` becomes your node address, that means you have contended succes
 ### Security Issue
 For security reason, we suggest the supernode modify firewall rule and **not open 9922 in public network**, only for internal network using. If you want to use swagger client, you could startup another full node with 9922 port opened. To make communication among the nodes easy and smooth, please keep 9921 port opening. It can reduce block missing rate. 
 
-### Supernode Maintains
+### Supernode Maintainance
 
 After Contend, you should also startup a standby node, so that when your supernode server is down, you can switch to standby node as soon as possible. To switch the server, you can change the `enable` of **miner** in config file. 
 ```
