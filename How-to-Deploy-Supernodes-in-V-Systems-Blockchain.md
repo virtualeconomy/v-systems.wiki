@@ -387,15 +387,15 @@ Calculate the lease contribute with your own rule and pay interest to your suppo
 An simple example staking reward policy:
 
 ```
-If Supernode keep running, it generates 1440 blocks per day.
+If Supernode keeps running, it generates 1440 blocks per day.
 The minting reward of one block is 36 VSYS.
-Supernode fee is 20% and suppose current capacity is 100,000,000.
+Suppose fee of this Supernode is 20% and current capacity is 100,000,000.
 
-A coin holder lease 2,000,000 VSYS to this Supernode. 
+A coin holder leased 2,000,000 VSYS to this Supernode. 
 
-Then this Supernode pay daily distribution reward to this coin holder:
+Then this Supernode pays daily distribution reward to this coin holder:
 2,000,000 / 100,000,000 * 1440 * 36 * (1 - 20%) = 829.44
-And pay weekly reward:
+And pays weekly reward:
 829.44 * 7 = 5806.08
 ```
-(To make MAB keep going up, some supernodes just would not pay staking reward if lease time is not enough 48 hours.)
+(To make MAB keep going up, some Supernodes would not pay staking reward until lease time is enough 48 hours)
