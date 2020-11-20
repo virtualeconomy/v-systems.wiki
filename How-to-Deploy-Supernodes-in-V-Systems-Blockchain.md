@@ -327,7 +327,7 @@ Keep standby node sync the blocks. When you want to switch the server, just swit
 
 ### Pay Interest to Leaser
 
-The supporter who leased to your supernode increased your MAB. That makes your supernode harder to be contended. You can define your own rules to pay interest to your supporter. To check the active lease payment, you can use GET /transactions/activeLeaseList/{address} API (Attention: Do not call this API on your supernode server.Because this API would use a lot of server resource and would make loss rate of block generation increased).
+The supporter who leased to your supernode increased your MAB. That makes your supernode harder to be contended. You can define your own rules to pay interest to your supporter. To check the active lease payment, you can use GET /transactions/activeLeaseList/{address} API (Attention: Do not call this API on your supernode server, or it would make supernode fail to generate block. This API is resource consuming. Please setup other full node to call).
 
 
 ```shell
@@ -383,3 +383,19 @@ Response:
 ```
 
 Calculate the lease contribute with your own rule and pay interest to your supporter who keeping leasing to your supernode!
+
+An simple example staking reward policy:
+
+```
+If Supernode keep running, it generates 1440 blocks per day.
+The minting reward of one block is 36 VSYS.
+Supernode fee is 20% and suppose current capacity is 100,000,000.
+
+A coin holder lease 2,000,000 VSYS to this Supernode. 
+
+Then this Supernode pay daily distribution reward to this coin holder:
+2,000,000 / 100,000,000 * 1440 * 36 * (1 - 20%) = 829.44
+And pay weekly reward:
+829.44 * 7 = 5806.08
+```
+(To make MAB keep going up, some supernodes just would not pay staking reward if lease time is not enough 48 hours.)
