@@ -1,6 +1,6 @@
 ## Operating System
 
-v.systems supports Ubuntu 20.04.  You may be able to get it to work elsewhere, but we **support** Ubuntu 20.04.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 20.04 on your server. 
+v.systems supports Ubuntu 20.04 LTS aka Focal Fossa. You may be able to get it to work elsewhere, but we **support** Ubuntu 20.04 LTS.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 20.04 LTS on your server. 
 
 ## Compile and install v.systems
 
