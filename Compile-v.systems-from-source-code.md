@@ -1,6 +1,6 @@
 ## Operating System
 
-v.systems supports Ubuntu 18.04.  You may be able to get it to work elsewhere, but we **support** Ubuntu 18.04.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 18.04 on your server. 
+v.systems supports Ubuntu 20.04.  You may be able to get it to work elsewhere, but we **support** Ubuntu 20.04.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 20.04 on your server. 
 
 ## Compile and install v.systems
 
@@ -10,15 +10,14 @@ Use these commands section by section to compile and install v.systems.
 # GO HOME
 cd ~/
 
-# UPDATE YOUR MACHINE FOR SECURITY
+# UPDATE PACKAGE SOURCES
 sudo apt update
-sudo apt upgrade --yes
 
 # INSTALL SBT AND JAVA
 echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
-sudo apt-get update
-sudo apt-get install sbt openjdk-8-jre-headless
+curl -sL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x2EE0EA64E40A89B84B2DF73499E82A75642AC823" | sudo apt-key add
+sudo apt update
+sudo apt install sbt openjdk-8-jre-headless
 
 # GET SOURCE CODE
 git clone https://github.com/virtualeconomy/v-systems
@@ -29,7 +28,7 @@ sbt packageAll
 
 # INSTALL
 cd target
-sudo dpkg -i vsys_0.2.2_all.deb
+sudo dpkg -i vsys_0.3.2_all.deb
 ```
 
 **note**: If you're building testnet and want appropriate .deb files, you should replace `sbt packageALL` with `sbt -Dnetwork=testnet packageAll`.  The JAR file works for both testnet and mainnet if properly configured. 
