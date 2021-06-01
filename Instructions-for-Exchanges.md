@@ -94,13 +94,6 @@ vsys {
 
 * The **blockchain.type** should be filled with TESTNET or MAINNET.
 
-* For security reason, it is better to set you own **api-key-hash**. You could check the hash by this command
-
-	```
-	curl -X POST -d '<input your api key>' 'https://test.v.systems/api/utils/hash/secure'
-	```
-
-* When finished editing, a save the file!
 * To start the node with your chosen settings do a: `systemctl restart vsys`
 
 ## Full Node API/JSON-RPC Operation
