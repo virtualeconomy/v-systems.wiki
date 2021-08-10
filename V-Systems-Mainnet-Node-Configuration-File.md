@@ -2,7 +2,7 @@
 ## MainNet config in DEB-packages
 If you use DEB-packages to install a node, they also contain configuration files which override some parameters specific to the network:
 
-https://github.com/virtualeconomy/vsys/blob/master/vsys-mainnet.conf
+https://github.com/virtualeconomy/vsys/raw/master/vsys-mainnet.conf
 
 ## Wallet and Data Location
 `directory` should set the local path of your machine
