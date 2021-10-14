@@ -5,6 +5,7 @@ This page is for testnet.  Our latest testnet runs the Fermat release of our sof
 
 ```bash
 apt install openjdk-8-jre
+apt-get install -y openjdk-8-jre-headless
 wget https://github.com/virtualeconomy/v-systems/releases/download/v0.3.0/v_systems_0.3.0_testnet.deb
 dpkg -i v_systems_0.3.0_testnet.deb
 ```
