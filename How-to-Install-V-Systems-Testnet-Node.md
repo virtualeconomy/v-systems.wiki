@@ -58,3 +58,21 @@ and start vsys node with command
 ```bash
 java -jar vsys.jar vsys-config.conf
 ```
+
+**Note:** If you want to enable `REST API`, check the following configurations in `vsys-testnet.conf` and make sure right values are set
+```
+rest-api {
+    # Disable node's REST API
+    enable = yes
+
+    # For security reasons, bind to local interface only
+    # If you want to expose your api to public, change address to 0.0.0.0
+    bind-address = "127.0.0.1"
+
+    # Port to listen to REST API requests
+    port = 9924
+
+    #api key vsystest2018 for hash 2neEziP8dU5D95rg1BiSpA3seuo5YY5DdYXy6UHzcs5D
+    api-key-hash = FCtyd3UCUNBJm8TRsXrqbQ5DBdjcV4ia9ZicSD13bigZ
+}
+```
