@@ -20,10 +20,10 @@ sudo apt upgrade
 sudo apt install openjdk-8-jre-headless
 
 # FETCH DEB PACKAGE
-wget https://github.com/virtualeconomy/v-systems/releases/download/v0.2.2/v_systems_0.2.2_mainnet.deb
+wget https://github.com/virtualeconomy/v-systems/releases/download/v0.4.2/v_systems_0.4.2_mainnet.deb
 
 # INSTALL
-sudo dpkg -i v_systems_0.2.2_mainnet.deb
+sudo dpkg -i v_systems_0.4.2_mainnet.deb
 ```
 
 ## Configuration
