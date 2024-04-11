@@ -1,6 +1,6 @@
 ## Operating System
 
-V Systems supports Ubuntu 20.04 LTS aka Focal Fossa. You may be able to get it to work elsewhere, but we _support_ Ubuntu 20.04 LTS.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 20.04 LTS on your server. 
+V Systems supports Ubuntu 22.04 LTS aka Jammy Jellyfish. You may be able to get it to work elsewhere, but we _support_ Ubuntu 22.04 LTS.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 22.04 LTS on your server. 
 
 ## Compile and install V Systems
 
@@ -13,11 +13,16 @@ cd ~/
 # UPDATE PACKAGE SOURCES
 sudo apt update
 
+# INSTALL DEPENDANCIES
+apt install -yqq curl sudo openjdk-21-jdk git apt-transport-https curl gnupg vim
+
 # INSTALL SBT AND JAVA
-echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
-curl -sL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x2EE0EA64E40A89B84B2DF73499E82A75642AC823" | sudo apt-key add
-sudo apt update
-sudo apt install sbt openjdk-8-jre-headless
+echo "deb https://repo.scala-sbt.org/scalasbt/debian all main" | sudo tee /etc/apt/sources.list.d/sbt.list
+echo "deb https://repo.scala-sbt.org/scalasbt/debian /" | sudo tee /etc/apt/sources.list.d/sbt_old.list
+curl -sL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x2EE0EA64E40A89B84B2DF73499E82A75642AC823" | sudo -H gpg --no-default-keyring --keyring gnupg-ring:/etc/apt/trusted.gpg.d/scalasbt-release.gpg --import
+chmod 644 /etc/apt/trusted.gpg.d/scalasbt-release.gpg
+apt update &&
+        apt install -y sbt
 
 # GET SOURCE CODE
 git clone https://github.com/virtualeconomy/v-systems
@@ -28,7 +33,7 @@ sbt packageAll
 
 # INSTALL
 cd target
-sudo dpkg -i vsys_0.3.2_all.deb
+sudo dpkg -i vsys_0.4.2_all.deb
 ```
 
 **note**: If you're building testnet and want appropriate .deb files, you should replace `sbt packageALL` with `sbt -Dnetwork=testnet packageAll`.  The JAR file works for both testnet and mainnet if properly configured. 
@@ -67,6 +72,14 @@ You can find vsys app logs in journald:
 
 ```
 journalctl -u vsys.service -f
+```
+
+## Or run the node with JAR file
+```
+mkdir -p /opt/vsys
+cp ./vsys-mainnet.conf ./target/vsys-all-0.4.2.jar /opt/vsys/
+cd /opt/vsys
+java -jar vsys-all-0.4.2.jar vsys-mainnet.conf
 ```
 
 ## Running Tests
