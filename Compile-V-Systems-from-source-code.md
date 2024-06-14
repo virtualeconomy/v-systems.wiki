@@ -11,7 +11,7 @@ V Systems supports Ubuntu 22.04 LTS aka Jammy Jellyfish. You may be able to get 
 
 Use these commands section by section to compile and install V Systems.
 
- - Ubuntu
+### Ubuntu
 ```bash
 # GO HOME
 cd ~/
@@ -42,7 +42,7 @@ cd target
 sudo dpkg -i vsys_0.4.2_all.deb
 ```
 
- - NixOS
+### NixOS
 ```bash
 # GO HOME
 cd ~/
