@@ -2,11 +2,17 @@
 
 V Systems supports Ubuntu 22.04 LTS aka Jammy Jellyfish. You may be able to get it to work elsewhere, but we _support_ Ubuntu 22.04 LTS.  This document assumes that you've provisioned a server somewhere in the cloud, or if using bare metal, have installed the latest Ubuntu 22.04 LTS on your server. 
 
+ - Tested latest JDK, Scala, SBT version combinations
+    - JDK: 21
+    - Scala: 2.12.18
+    - SBT: 1.9.9
+
 ## Compile and install V Systems
 
 Use these commands section by section to compile and install V Systems.
 
-```
+ - Ubuntu
+```bash
 # GO HOME
 cd ~/
 
@@ -14,7 +20,7 @@ cd ~/
 sudo apt update
 
 # INSTALL DEPENDANCIES
-apt install -yqq curl sudo openjdk-21-jdk git apt-transport-https curl gnupg vim
+apt install -yqq curl sudo openjdk-21-jdk git apt-transport-https gnupg vim
 
 # INSTALL SBT AND JAVA
 echo "deb https://repo.scala-sbt.org/scalasbt/debian all main" | sudo tee /etc/apt/sources.list.d/sbt.list
@@ -34,6 +40,68 @@ sbt packageAll
 # INSTALL
 cd target
 sudo dpkg -i vsys_0.4.2_all.deb
+```
+
+ - NixOS
+```bash
+# GO HOME
+cd ~/
+
+# INSTALL DEPENDANCIES
+nix-env -iA nixpkgs.ncurses nixpkgs.vim nixpkgs.curl nixpkgs.gnused nixpkgs.git
+
+# Setup Scala and SBT environment using Nix Flakes
+mkdir -p ./sbt-env
+cd ./sbt-env
+touch ./flake.nix
+# Edit flake.nix and paste following code
+{
+  description = "A Scala project with SBT";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs = { self, nixpkgs, flake-utils, ... }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+        };
+        sbt = pkgs.sbt;
+        jdk = pkgs.jdk21;
+        scala = pkgs.scala;
+      in {
+        devShell = pkgs.mkShell {
+          buildInputs = [ sbt jdk scala ];
+          shellHook = ''
+            echo "SBT and Scala environment ready!"
+          '';
+        };
+      }
+    );
+}
+
+# Start SBT environment
+nix develop
+
+# Build V Systems
+cd ~
+# GET SOURCE CODE
+git clone https://github.com/virtualeconomy/v-systems
+cd v-systems
+
+# Edit Scala Version
+vim build.sbt
+scalaVersion in ThisBuild := "2.12.18"
+
+# Edit SBT Version
+vim project/build.properties
+sbt.version=1.9.9
+
+# Build
+sbt packageAll
 ```
 
 **note**: If you're building testnet and want appropriate .deb files, you should replace `sbt packageALL` with `sbt -Dnetwork=testnet packageAll`.  The JAR file works for both testnet and mainnet if properly configured. 
