@@ -92,13 +92,11 @@ cd ~
 git clone https://github.com/virtualeconomy/v-systems
 cd v-systems
 
-# Edit Scala Version
-vim build.sbt
-scalaVersion in ThisBuild := "2.12.18"
+# Update Scala Version
+sed -i 's/scalaVersion in ThisBuild := "2.12.6"/scalaVersion in ThisBuild := "2.12.18"/' build.sbt
 
-# Edit SBT Version
-vim project/build.properties
-sbt.version=1.9.9
+# Update SBT Version
+sed -i 's/sbt.version=1.1.1/sbt.version=1.9.9/' project/build.properties
 
 # Build
 sbt packageAll
