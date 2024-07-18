@@ -43,6 +43,7 @@ sudo dpkg -i vsys_0.4.2_all.deb
 ```
 
 ### NixOS
+#### Nix Develop
 ```bash
 # GO HOME
 cd ~/
@@ -100,6 +101,17 @@ sed -i 's/sbt.version=1.1.1/sbt.version=1.9.9/' project/build.properties
 
 # Build
 sbt packageAll
+```
+#### Nix Build
+```bash
+# GET SOURCE CODE
+git clone https://github.com/virtualeconomy/v-systems
+cd v-systems
+
+git checkout nixos
+
+# Build
+nix build
 ```
 
 **note**: If you're building testnet and want appropriate .deb files, you should replace `sbt packageALL` with `sbt -Dnetwork=testnet packageAll`.  The JAR file works for both testnet and mainnet if properly configured. 
