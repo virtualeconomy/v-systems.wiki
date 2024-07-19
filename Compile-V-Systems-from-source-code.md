@@ -111,7 +111,7 @@ cd v-systems
 git checkout nixos
 
 # Build
-nix build
+nix build --extra-experimental-features nix-command --extra-experimental-features flakes
 ```
 
 **note**: If you're building testnet and want appropriate .deb files, you should replace `sbt packageALL` with `sbt -Dnetwork=testnet packageAll`.  The JAR file works for both testnet and mainnet if properly configured. 
