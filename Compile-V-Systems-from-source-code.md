@@ -55,12 +55,6 @@ git checkout nixos
 nix develop
 
 # Build V Systems
-cd ~
-# GET SOURCE CODE
-git clone https://github.com/virtualeconomy/v-systems
-cd v-systems
-
-# Build
 sbt packageAll
 ```
 #### Nix Build
