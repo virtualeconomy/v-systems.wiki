@@ -45,44 +45,11 @@ sudo dpkg -i vsys_0.4.2_all.deb
 ### NixOS
 #### Nix Develop
 ```bash
-# GO HOME
-cd ~/
+# GET SOURCE CODE
+git clone https://github.com/virtualeconomy/v-systems
+cd v-systems
 
-# INSTALL DEPENDANCIES
-nix-env -iA nixpkgs.ncurses nixpkgs.vim nixpkgs.curl nixpkgs.gnused nixpkgs.git
-
-# Setup Scala and SBT environment using Nix Flakes
-mkdir -p ./sbt-env
-cd ./sbt-env
-touch ./flake.nix
-# Edit flake.nix and paste following code
-{
-  description = "A Scala project with SBT";
-
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs = { self, nixpkgs, flake-utils, ... }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = import nixpkgs {
-          inherit system;
-        };
-        sbt = pkgs.sbt;
-        jdk = pkgs.jdk21;
-        scala = pkgs.scala;
-      in {
-        devShell = pkgs.mkShell {
-          buildInputs = [ sbt jdk scala ];
-          shellHook = ''
-            echo "SBT and Scala environment ready!"
-          '';
-        };
-      }
-    );
-}
+git checkout nixos
 
 # Start SBT environment
 nix develop
@@ -92,12 +59,6 @@ cd ~
 # GET SOURCE CODE
 git clone https://github.com/virtualeconomy/v-systems
 cd v-systems
-
-# Update Scala Version
-sed -i 's/scalaVersion in ThisBuild := "2.12.6"/scalaVersion in ThisBuild := "2.12.18"/' build.sbt
-
-# Update SBT Version
-sed -i 's/sbt.version=1.1.1/sbt.version=1.9.9/' project/build.properties
 
 # Build
 sbt packageAll
