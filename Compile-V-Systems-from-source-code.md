@@ -20,7 +20,7 @@ cd ~/
 sudo apt update
 
 # INSTALL DEPENDANCIES
-apt install -yqq curl sudo openjdk-8-jdk git apt-transport-https gnupg vim
+apt install -yqq curl sudo openjdk-21-jdk git apt-transport-https gnupg vim
 
 # INSTALL SBT AND JAVA
 echo "deb https://repo.scala-sbt.org/scalasbt/debian all main" | sudo tee /etc/apt/sources.list.d/sbt.list
